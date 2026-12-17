@@ -16,8 +16,8 @@ if (!p) {
 
   wadah.innerHTML = `<div class="produk">
     <div class="galeri">
-      ${foto(p.foto, { alt: `${p.nama}, ${p.sub}`, sizes: '(min-width:760px) 52vw, 100vw', lebar: [480, 720, 1080, 1440], fx: p.fx, fy: p.fy, cepat: true })}
-      ${foto(p.foto, { alt: `${p.nama} dari dekat`, sizes: '(min-width:760px) 26vw, 100vw', ar: 1, z: 2.3, fx: p.fx, fy: p.fy })}
+      ${foto(p.foto, { alt: `${p.nama}, ${p.sub}`, sizes: '(min-width:760px) 52vw, 100vw', lebar: [480, 720, 1080, 1440], fx: p.fx, fy: p.fy, z: p.z, cepat: true })}
+      ${foto(p.foto, { alt: `${p.nama} dari dekat`, sizes: '(min-width:760px) 26vw, 100vw', ar: 1, z: 2.3 * (p.z || 1) ** 0.5, fx: p.fx, fy: p.fy })}
       ${p.detail.map((d) => foto(d, { alt: 'Detail bunga sejenis', sizes: '(min-width:760px) 26vw, 100vw', ar: 1 })).join('')}
     </div>
     <form class="produk-info" novalidate>
@@ -27,7 +27,7 @@ if (!p) {
       <p>${tanda(p)}${p.stok > 0 && p.stok < 6 ? ` <span class="redup">Sisa bahan untuk ${p.stok} rangkaian</span>` : ''}</p>
       <p style="margin-top:18px;max-width:54ch">${esc(p.cerita)}</p>
 
-      ${p.ukuran ? `<div class="kelompok"><span class="label">Ukuran</span><div class="banding" role="group" aria-label="Perbandingan ukuran">${UKURAN.map((u) => `<button type="button" data-ukuran="${u.id}" aria-pressed="${u.id === 'M'}"><i style="--t:${u.cm * 1.55}">${foto(p.foto, { lebar: [120, 240], sizes: '100px', fx: p.fx, fy: p.fy })}</i><span>${u.id}, ${u.cm} cm</span></button>`).join('')}</div><p class="bantu" id="ket-ukuran"></p></div>` : ''}
+      ${p.ukuran ? `<div class="kelompok"><span class="label">Ukuran</span><div class="banding" role="group" aria-label="Perbandingan ukuran">${UKURAN.map((u) => `<button type="button" data-ukuran="${u.id}" aria-pressed="${u.id === 'M'}"><i style="--t:${u.cm * 1.55}">${foto(p.foto, { lebar: [120, 240], sizes: '100px', fx: p.fx, fy: p.fy, z: p.z })}</i><span>${u.id}, ${u.cm} cm</span></button>`).join('')}</div><p class="bantu" id="ket-ukuran"></p></div>` : ''}
       ${pakaiKertas ? `<div class="kelompok"><span class="label">Warna kertas</span><div class="pilih">${radio('wrap', WRAPPING, pilihan.wrap)}</div></div>
       <div class="kelompok"><span class="label">Pita</span><div class="pilih">${radio('pita', PITA, pilihan.pita)}</div></div>` : ''}
       <div class="kelompok"><span class="label">Tambahan</span><div class="pilih">${TAMBAHAN.map((t) => `<label><input type="checkbox" name="tambahan" value="${t.id}"><span class="k">${esc(t.nama)} <small>+${S.rupiah(t.harga)}</small></span></label>`).join('')}</div></div>
@@ -47,6 +47,12 @@ if (!p) {
       <button class="taut" type="button" data-chat="produk:${p.id}">Tanya florist soal buket ini</button>
     </form>
   </div>`;
+
+  // Galeri ikut bergulir sampai ujung bawahnya terlihat, lalu diam.
+  const galeri = $('.galeri', wadah);
+  const atur = () => galeri.style.setProperty('--atas', `${Math.min(88, innerHeight - galeri.offsetHeight - 20)}px`);
+  new ResizeObserver(atur).observe(galeri);
+  addEventListener('resize', atur);
 
   const form = $('form', wadah);
   const satuan = () => S.hargaUkuran(p, pilihan.ukuran) + S.hargaTambahan(pilihan.tambahan);
@@ -76,7 +82,7 @@ if (!p) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     S.tambahKeranjang({
-      pid: p.id, nama: p.nama, foto: p.foto, fx: p.fx, fy: p.fy, ukuran: pilihan.ukuran,
+      pid: p.id, nama: p.nama, foto: p.foto, fx: p.fx, fy: p.fy, z: p.z, ukuran: pilihan.ukuran,
       wrap: pakaiKertas ? pilihan.wrap : '', pita: pakaiKertas ? pilihan.pita : '',
       tambahan: pilihan.tambahan, tambahanNama: pilihan.tambahan.map((id) => TAMBAHAN.find((t) => t.id === id).nama),
       kartu: { teks: pilihan.teks, dari: pilihan.dari }, harga: satuan(), qty: pilihan.qty,

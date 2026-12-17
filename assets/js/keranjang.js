@@ -34,7 +34,7 @@ function tampil() {
   const alamat = S.ambil('alamat', []);
 
   wadah.innerHTML = `<form class="bayar" novalidate><div>
-    <section class="blok">${items.map((x) => `<div class="baris"><img src="${x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w: 184, ar: 92 / 112, fx: x.fx, fy: x.fy })}" alt="" width="92" height="112" loading="lazy">
+    <section class="blok">${items.map((x) => `<div class="baris"><img src="${x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w: 184, ar: 92 / 112, fx: x.fx, fy: x.fy, z: x.z })}" alt="" width="92" height="112" loading="lazy">
         <div><h3>${x.custom ? esc(x.nama) : `<a href="produk.html?id=${x.pid}" style="text-decoration:none">${esc(x.nama)}</a>`}</h3><p>${esc([x.detail, rincianItem(x)].filter(Boolean).join(', '))}</p>${x.kartu?.teks ? `<p>Kartu: ${esc(x.kartu.teks)}</p>` : ''}</div><strong>${S.rupiah(x.harga * x.qty)}</strong>
         <div class="baris-kaki"><div class="jumlah"><button type="button" data-q="-1" data-uid="${x.uid}" aria-label="Kurangi ${esc(x.nama)}">−</button><output>${x.qty}</output><button type="button" data-q="1" data-uid="${x.uid}" aria-label="Tambah ${esc(x.nama)}">+</button></div><button class="taut" type="button" data-hapus="${x.uid}">Hapus</button></div></div>`).join('')}
       <label class="medan"><span>Catatan untuk florist</span><textarea name="catatan" maxlength="300" placeholder="Misalnya: tolong jangan pakai bunga yang terlalu wangi.">${esc(f.catatan || '')}</textarea></label></section>

@@ -28,7 +28,7 @@ export function tanda(p) {
 export function kartuProduk(p, { sizes = '(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw' } = {}) {
   const suka = S.favorit().includes(p.id);
   return `<article class="kartu">
-    <a class="kartu-foto" href="produk.html?id=${p.id}">${foto(p.foto, { alt: p.sub, sizes, fx: p.fx, fy: p.fy })}</a>
+    <a class="kartu-foto" href="produk.html?id=${p.id}">${foto(p.foto, { alt: p.sub, sizes, fx: p.fx, fy: p.fy, z: p.z })}</a>
     <button class="suka" data-suka="${p.id}" aria-pressed="${suka}" aria-label="Simpan ${esc(p.nama)} ke favorit">${ikon('hati')}</button>
     <h3><a href="produk.html?id=${p.id}">${esc(p.nama)}</a></h3>
     <p class="kartu-sub">${esc(p.sub)}</p>

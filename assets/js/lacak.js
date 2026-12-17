@@ -6,7 +6,7 @@ const wadah = $('#lacak');
 let no = new URLSearchParams(location.search).get('no')?.toUpperCase() || '';
 let mode = ''; // 'jadwal' | 'revisi' | 'komplain' | 'batal' | 'ulasan'
 
-const fotoItem = (x, w = 160) => (x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w, ar: 0.8, fx: x.fx, fy: x.fy }));
+const fotoItem = (x, w = 160) => (x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w, ar: 0.8, fx: x.fx, fy: x.fy, z: x.z }));
 
 function awal() {
   const milik = S.ambil('milikku', []).map(S.cariPesanan).filter(Boolean);
@@ -103,7 +103,7 @@ $('#cari-no').addEventListener('submit', (e) => {
 function buatContoh() {
   const p = S.cariProduk('rose-burgundy');
   const o = S.buatPesanan({
-    items: [{ pid: p.id, nama: p.nama, foto: p.foto, fy: p.fy, ukuran: 'M', wrap: 'Putih susu', pita: 'Satin burgundy', tambahan: [], kartu: { teks: 'Selamat ulang tahun.', dari: '' }, harga: S.hargaUkuran(p, 'M'), qty: 1 }],
+    items: [{ pid: p.id, nama: p.nama, foto: p.foto, fx: p.fx, fy: p.fy, z: p.z, ukuran: 'M', wrap: 'Putih susu', pita: 'Satin burgundy', tambahan: [], kartu: { teks: 'Selamat ulang tahun.', dari: '' }, harga: S.hargaUkuran(p, 'M'), qty: 1 }],
     metode: 'antar', tgl: S.tambahHari(S.wib().tgl, 1), slot: 2, zona: 'kuta-alam', pengirim: { nama: 'Pembeli contoh', hp: '0800000000' },
     penerima: { nama: 'Penerima contoh', hp: '0800000000', alamat: 'Alamat contoh' }, kejutan: true, bayar: 'qris', sub: S.hargaUkuran(p, 'M'), ongkir: 15000, potong: 0, total: S.hargaUkuran(p, 'M') + 15000,
   });

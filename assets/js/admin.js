@@ -24,7 +24,7 @@ function isiContoh() {
     return {
       contoh: true, no: `KD-${S.tambahHari(kini, -mundur).slice(2).replaceAll('-', '')}-C${String(i + 10)}`, dibuat: Date.now() - mundur * 864e5 - i * 6e5,
       status: mundur ? 'selesai' : ['masuk', 'konfirmasi', 'dirangkai', 'masuk', 'preview', 'dikirim'][i], log: {},
-      items: [{ pid: id, nama: x.nama, foto: x.foto, fx: x.fx, fy: x.fy, ukuran: uk, wrap: uk ? WRAPPING[i % 6].nama : '', pita: uk ? PITA[i % 4].nama : '', tambahan: [], kartu: { teks: ['Selamat wisuda.', 'Selamat ulang tahun, Mak.', ''][i % 3], dari: orang[i % 8] }, harga, qty }],
+      items: [{ pid: id, nama: x.nama, foto: x.foto, fx: x.fx, fy: x.fy, z: x.z, ukuran: uk, wrap: uk ? WRAPPING[i % 6].nama : '', pita: uk ? PITA[i % 4].nama : '', tambahan: [], kartu: { teks: ['Selamat wisuda.', 'Selamat ulang tahun, Mak.', ''][i % 3], dari: orang[i % 8] }, harga, qty }],
       catatan: i === 2 ? 'Jangan terlalu lebar, dibawa naik motor.' : '', metode: 'antar', tgl: S.tambahHari(kini, -mundur), slot: [1, 2, 2, 4, 1, 0][i % 6], zona: z.id,
       pengirim: { nama: `${orang[i % 8]} (contoh)`, hp: '0800000000' }, penerima: { nama: `Penerima ${i + 1} (contoh)`, hp: '0800000000', alamat: 'Alamat contoh' },
       kejutan: i % 3 === 0, bayar: 'qris', promo: '', sub: harga * qty, ongkir: z.biaya, potong: 0, total: harga * qty + z.biaya,
@@ -38,7 +38,7 @@ if (!S.ambil('contoh', '')) isiContoh();
 /* ---------- Bagian-bagian panel ---------- */
 const laku = (o) => !['bayar', 'batal'].includes(o.status);
 const namaStatus = (s) => ({ bayar: 'Belum dibayar', batal: 'Dibatalkan' })[s] || STATUS[S.urutanStatus(s)].nama;
-const fotoItem = (x) => (x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w: 200, ar: 0.8, fx: x.fx, fy: x.fy }));
+const fotoItem = (x) => (x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w: 200, ar: 0.8, fx: x.fx, fy: x.fy, z: x.z }));
 const ringkasRp = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt` : n >= 1e3 ? `${Math.round(n / 1e3)} rb` : String(n));
 
 const ISI = {
@@ -97,7 +97,7 @@ const ISI = {
       ${beres.length ? `<details style="margin-top:28px"><summary class="taut">Sudah selesai, ${beres.length} pesanan</summary>${beres.map(kartu).join('')}</details>` : ''}`;
   },
   produk() {
-    return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga dasar</th><th>Stok</th><th>Tampil</th></tr></thead><tbody>${S.produkAktif().map((p) => `<tr><td><span class="sel-foto"><img src="${urlFoto(p.foto, { w: 88, ar: 0.8, fx: p.fx, fy: p.fy })}" alt="" width="44" height="55" loading="lazy">${esc(p.nama)}</span></td><td>${KATEGORI.find((k) => k.id === p.kat).nama}</td><td><input type="number" step="5000" min="0" value="${p.harga}" data-p="${p.id}" data-k="harga" aria-label="Harga ${esc(p.nama)}"></td><td><input type="number" min="0" value="${p.stok}" data-p="${p.id}" data-k="stok" aria-label="Stok ${esc(p.nama)}"></td><td><label class="saklar"><input type="checkbox" data-p="${p.id}" data-k="aktif"${p.aktif ? ' checked' : ''} aria-label="Tampilkan ${esc(p.nama)}"></label></td></tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Perubahan langsung terlihat di katalog. Stok 0 membuat produk bertanda "Stok habis".</p>`;
+    return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga dasar</th><th>Stok</th><th>Tampil</th></tr></thead><tbody>${S.produkAktif().map((p) => `<tr><td><span class="sel-foto"><img src="${urlFoto(p.foto, { w: 88, ar: 0.8, fx: p.fx, fy: p.fy, z: p.z })}" alt="" width="44" height="55" loading="lazy">${esc(p.nama)}</span></td><td>${KATEGORI.find((k) => k.id === p.kat).nama}</td><td><input type="number" step="5000" min="0" value="${p.harga}" data-p="${p.id}" data-k="harga" aria-label="Harga ${esc(p.nama)}"></td><td><input type="number" min="0" value="${p.stok}" data-p="${p.id}" data-k="stok" aria-label="Stok ${esc(p.nama)}"></td><td><label class="saklar"><input type="checkbox" data-p="${p.id}" data-k="aktif"${p.aktif ? ' checked' : ''} aria-label="Tampilkan ${esc(p.nama)}"></label></td></tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Perubahan langsung terlihat di katalog. Stok 0 membuat produk bertanda "Stok habis".</p>`;
   },
   slot() {
     return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Tanggal</th>${SLOT.map((s) => `<th>${s}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: 7 }, (_, i) => S.tambahHari(kini, i)).map((t) => `<tr><td style="white-space:nowrap">${S.tglPanjang(t)}</td>${SLOT.map((_, i) => { const k = S.kuota()[t]?.[i] ?? TOKO.kuotaPerSlot; const isi = S.pesanan().filter((o) => o.tgl === t && o.slot === i && o.status !== 'batal').length; return `<td><input type="number" min="0" max="50" value="${k}" data-slot="${t}" data-i="${i}" aria-label="Kuota ${t} ${SLOT[i]}"><small class="redup">${isi} terisi</small></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Isi 0 untuk menutup slot, misalnya saat libur atau hari wisuda sudah penuh.</p>`;

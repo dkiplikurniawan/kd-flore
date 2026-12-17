@@ -61,7 +61,7 @@ function jawab(teks) {
 }
 
 function gelembung(p) {
-  const prod = (p.produk || []).map(S.cariProduk).filter(Boolean).map((x) => `<a class="mini" href="produk.html?id=${x.id}"><img src="${urlFoto(x.foto, { w: 112, ar: 56 / 64, fx: x.fx, fy: x.fy })}" alt="" loading="lazy"><span><b>${esc(x.nama)}</b><br>${S.rupiah(x.harga)}</span></a>`).join('');
+  const prod = (p.produk || []).map(S.cariProduk).filter(Boolean).map((x) => `<a class="mini" href="produk.html?id=${x.id}"><img src="${urlFoto(x.foto, { w: 112, ar: 56 / 64, fx: x.fx, fy: x.fy, z: x.z })}" alt="" loading="lazy"><span><b>${esc(x.nama)}</b><br>${S.rupiah(x.harga)}</span></a>`).join('');
   return `<div class="gelembung${p.dari === 'saya' ? ' saya' : ''}">${p.img ? `<img src="${esc(p.img)}" alt="Lampiran">` : ''}${esc(p.teks)}${p.tautan ? `\n<a href="${esc(p.tautan[0])}">${esc(p.tautan[1])}</a>` : ''}${p.wa ? `\n<a target="_blank" rel="noopener" href="${esc(wa('Halo K&D Floré, saya mau tanya soal buket.'))}">Lanjut di WhatsApp</a>` : ''}${prod}</div>`;
 }
 function tampil() {
