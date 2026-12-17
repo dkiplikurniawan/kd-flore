@@ -39,7 +39,7 @@ $('#arti').addEventListener('click', (e) => { const b = e.target.closest('button
 
 /* Ulasan contoh. Ganti dengan ulasan pembeli asli saat toko berjalan. */
 const CONTOH = [
-  { foto: 'wisudaDuduk', fy: 0.5, teks: 'Buketnya sama persis dengan foto yang dikirim sebelum berangkat.', dari: 'Contoh ulasan, buket wisuda' },
+  { foto: 'babyPink', fy: 0.4, teks: 'Buketnya sama persis dengan foto yang dikirim sebelum berangkat.', dari: 'Contoh ulasan, buket wisuda' },
   { foto: 'campurTangan', fy: 0.4, teks: 'Cuma kirim foto referensi dan budget, sisanya dibantu florist.', dari: 'Contoh ulasan, buket custom' },
   { foto: 'mawarPeluk', fy: 0.5, teks: 'Harganya tidak tercantum di nota, jadi kejutannya aman.', dari: 'Contoh ulasan, kirim sebagai kejutan' },
 ];
