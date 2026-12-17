@@ -192,8 +192,8 @@ kd-kaki { display: block; background: var(--bordeaux); color: var(--kelopak); }
 .hero-info { grid-area: 3 / 1 / 4 / 2; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 36px 30px; font-size: 16px; color: #F0D3D3; }
 .hero-info .status-toko { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-foto { animation: mekar 1.1s var(--halus) backwards; }
-  .hero-foto img { animation: dekat 1.6s var(--halus) backwards; }
+  .hero-foto { animation: mekar .8s var(--halus) backwards; }
+  .hero-foto img { animation: dekat 1.2s var(--halus) backwards; }
 }
 @keyframes mekar { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes dekat { from { transform: scale(1.14); } }

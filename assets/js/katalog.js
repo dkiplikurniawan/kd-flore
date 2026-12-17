@@ -52,7 +52,7 @@ function tampil() {
   $('#aktif').innerHTML = aktif.map(([g, v, n]) => `<button type="button" data-g="${g}" data-v="${esc(v)}" aria-label="Hapus saringan ${esc(n)}">${esc(n)}${ikon('tutup')}</button>`).join('') + (aktif.length > 1 ? '<button type="button" data-semua style="background:none;text-decoration:underline;text-underline-offset:4px">Hapus semua</button>' : '');
   $('#aktif').hidden = !aktif.length;
   $('#jumlah').textContent = hasil.length ? `${hasil.length} buket` : '';
-  $('#hasil').innerHTML = hasil.map((p) => kartuProduk(p)).join('') || '';
+  $('#hasil').innerHTML = hasil.map((p, i) => kartuProduk(p, { cepat: i < 3 })).join('') || '';
   $('#hasil').classList.toggle('kisi', !!hasil.length);
   if (!hasil.length) $('#hasil').innerHTML = '<div class="kosong"><h2>Belum ada yang cocok</h2><p>Kurangi satu saringan, atau ceritakan maunya seperti apa. Florist bisa merangkai yang tidak ada di katalog.</p><a class="tbl" href="rancang.html">Rancang buket</a></div>';
   $('#lembar-tutup').textContent = hasil.length ? `Tampilkan ${hasil.length} buket` : 'Belum ada yang cocok';
