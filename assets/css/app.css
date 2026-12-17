@@ -76,6 +76,10 @@ kd-kepala { display: block; position: sticky; top: 0; z-index: 40; min-height: v
 .kepala-aksi { display: flex; align-items: center; gap: 6px; }
 .kepala-aksi a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
 .kepala-aksi b { position: absolute; top: 3px; right: 1px; min-width: 19px; height: 19px; padding-inline: 5px; border-radius: 10px; background: var(--kelopak); color: var(--bordeaux); font-size: 12px; line-height: 19px; text-align: center; }
+.tombol-bahasa { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-left: 8px; padding: 0 4px; border: 0; background: none; color: #D9A9AE; font-size: 15px; font-weight: 600; }
+.tombol-bahasa .kini { color: var(--kelopak); border-bottom: 1px solid; }
+.tombol-bahasa:hover { color: var(--kelopak); }
+html.tunggu body { visibility: hidden; }
 .tombol-menu { display: none; background: none; border: 0; font-weight: 600; min-height: 44px; padding: 0 0 0 10px; color: inherit; }
 .menu { border: 0; padding: 0; margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; background: var(--bordeaux); color: var(--kelopak); }
 .menu[open] { display: flex; flex-direction: column; animation: turun .35s var(--halus); }
@@ -102,28 +106,10 @@ kd-kaki { display: block; background: var(--bordeaux); color: var(--kelopak); }
 .kaki-nama { font-family: var(--judul); font-style: italic; font-size: clamp(72px, 19.5vw, 320px); line-height: 1.02; letter-spacing: -.045em; white-space: nowrap; color: #7E2C40; margin: clamp(32px, 5vw, 64px) 0 16px -.03em; }
 .kaki-catatan { font-size: 14px; color: #E7C3C5; max-width: 92ch; }
 
-/* ---------- Chat ---------- */
+/* ---------- Tombol WhatsApp ---------- */
 .chat-tombol { position: fixed; right: 18px; bottom: 18px; z-index: 35; display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 20px 0 16px; border: 1px solid #8A3A4D; border-radius: 99px; background: var(--bordeaux); color: var(--kelopak); font-weight: 600; }
 .punya-beli .chat-tombol { bottom: 98px; }
 .chat-tombol:hover { background: var(--bordeaux-tua); }
-.chat { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: min(390px, calc(100vw - 24px)); height: min(620px, calc(100dvh - 36px)); display: flex; flex-direction: column; background: var(--kelopak); color: var(--tinta); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 60px rgba(38, 8, 15, .38); animation: naik .28s var(--halus); }
-@keyframes naik { from { opacity: 0; transform: translateY(18px); } }
-.chat-kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 10px 14px 20px; background: var(--bordeaux); color: var(--kelopak); }
-.chat-kepala strong { display: block; font-size: 17px; line-height: 1.3; }
-.chat-kepala small { font-size: 14px; color: #F0D3D3; }
-.chat-kepala button, .chat-tulis button, .chat-tulis label { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; flex: none; }
-.chat-isi { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.gelembung { max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--kelopak-2); font-size: 16px; line-height: 1.5; white-space: pre-line; align-self: flex-start; overflow-wrap: anywhere; }
-.gelembung.saya { align-self: flex-end; background: var(--bordeaux); color: var(--kelopak); border-radius: 16px 16px 4px 16px; }
-.gelembung img { border-radius: 10px; }
-.gelembung a { font-weight: 600; text-underline-offset: 4px; }
-.gelembung .mini { display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; align-items: center; margin-top: 8px; text-decoration: none; font-weight: 400; line-height: 1.35; }
-.gelembung .mini img { width: 56px; height: 64px; object-fit: cover; border-radius: 6px; }
-.chat-cepat { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 12px; scrollbar-width: none; flex: none; }
-.chat-cepat button { flex: none; border: 1px solid var(--garis); background: none; border-radius: 99px; padding: 8px 14px; font-size: 15px; min-height: 40px; }
-.chat-cepat button:hover { border-color: var(--bordeaux); }
-.chat-tulis { display: flex; align-items: center; gap: 2px; border-top: 1px solid var(--garis); padding: 6px 8px; flex: none; }
-.chat-tulis input[type=text] { flex: 1; min-width: 0; border: 0; background: none; padding: 12px 6px; outline: none; }
 
 /* ---------- Pemberitahuan ---------- */
 #kabar { position: fixed; left: 50%; bottom: 24px; z-index: 70; display: flex; gap: 18px; align-items: center; max-width: calc(100vw - 32px); padding: 14px 22px; border-radius: 12px; background: var(--malam); color: var(--kelopak); font-size: 16px; transform: translate(-50%, 90px); opacity: 0; visibility: hidden; transition: transform .35s var(--halus), opacity .25s, visibility 0s .35s; }
@@ -182,14 +168,14 @@ kd-kaki { display: block; background: var(--bordeaux); color: var(--kelopak); }
 /* ==================== BERANDA ==================== */
 .hero, .pembuka { margin-top: -1px; border-top: 1px solid var(--bordeaux); }
 .hero { position: relative; background: var(--bordeaux); color: var(--kelopak); overflow: hidden; }
-.hero-isi { position: relative; max-width: 1440px; margin-inline: auto; padding-inline: var(--tepi); min-height: min(calc(100svh - var(--kepala)), 900px); display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: 1fr auto auto; column-gap: 24px; }
-.hero h1 { grid-area: 1 / 1 / 2 / 3; align-self: end; position: relative; z-index: 2; font-size: clamp(46px, 8.7vw, 138px); line-height: .96; letter-spacing: -.032em; padding-top: 48px; text-wrap: initial; pointer-events: none; }
+.hero-isi { position: relative; max-width: 1440px; margin-inline: auto; padding-inline: var(--tepi); min-height: min(calc(100svh - var(--kepala)), 900px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto; column-gap: clamp(24px, 4vw, 64px); }
+.hero h1 { grid-area: 1 / 1 / 2 / 2; align-self: end; font-size: clamp(46px, 6.9vw, 100px); line-height: .96; letter-spacing: -.032em; padding-top: 48px; text-wrap: initial; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero h1 span:nth-child(3) { font-style: italic; color: var(--pipi); }
-.hero-foto { grid-area: 1 / 2 / 4 / 3; align-self: end; justify-self: end; position: relative; z-index: 1; width: min(100%, 520px); height: min(82svh, 760px); margin-top: 28px; background: var(--malam); }
-.hero-teks { grid-area: 2 / 1 / 3 / 2; position: relative; z-index: 2; max-width: 43ch; margin-top: 28px; font-size: 18px; color: #F6E1E0; }
+.hero-foto { grid-area: 1 / 2 / 4 / 3; align-self: end; justify-self: end; width: min(100%, 520px); height: min(82svh, 760px); margin-top: 28px; background: var(--malam); }
+.hero-teks { grid-area: 2 / 1 / 3 / 2; max-width: 43ch; margin-top: 28px; font-size: 18px; color: #F6E1E0; }
 .hero-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 26px; }
-.hero-info { grid-area: 3 / 1 / 4 / 2; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 36px 30px; font-size: 16px; color: #F0D3D3; }
+.hero-info { grid-area: 3 / 1 / 4 / 2; display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 36px 30px; font-size: 16px; color: #F0D3D3; }
 .hero-info .status-toko { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-foto { animation: mekar .8s var(--halus) backwards; }
@@ -452,10 +438,14 @@ kd-kaki { display: block; background: var(--bordeaux); color: var(--kelopak); }
   :root { --kepala: 60px; }
   .hanya-lebar { display: none !important; }
   .logo { font-size: 24px; }
+  .kepala-isi { gap: 10px; }
+  .kepala-aksi { gap: 0; }
+  .kepala-aksi a { width: 40px; }
+  .tombol-bahasa { gap: 7px; margin-left: 4px; }
 
   .hero-isi { display: flex; flex-direction: column; min-height: 0; }
-  .hero-foto { order: -1; align-self: center; width: min(78vw, 360px); height: auto; aspect-ratio: 4 / 5; margin-top: 18px; }
-  .hero h1 { align-self: stretch; font-size: clamp(34px, 11.9vw, 84px); margin-top: -1.35em; padding-top: 0; text-shadow: 0 0 26px rgba(66, 15, 28, .55); }
+  .hero-foto { order: -1; align-self: center; width: min(68vw, 340px); height: auto; aspect-ratio: 4 / 5; margin-top: 14px; }
+  .hero h1 { align-self: stretch; font-size: clamp(34px, 11.9vw, 84px); margin-top: 30px; padding-top: 0; }
   .hero-teks { margin-top: 20px; font-size: 17px; }
   .hero-aksi .tbl { flex: 1 1 100%; }
   .hero-info { padding-block: 26px 30px; }
@@ -505,8 +495,6 @@ kd-kaki { display: block; background: var(--bordeaux); color: var(--kelopak); }
   .chat-tombol { right: 14px; bottom: 14px; padding: 0 15px; min-width: 50px; }
   .chat-tombol span { display: none; }
   .punya-beli .chat-tombol { bottom: 92px; }
-  .chat { right: 0; left: 0; bottom: 0; width: 100%; height: min(86dvh, 680px); border-radius: 18px 18px 0 0; }
-  .chat-tulis { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) { .kaki-kolom { grid-template-columns: 1fr; } }
 

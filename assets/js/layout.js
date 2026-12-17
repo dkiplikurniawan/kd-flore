@@ -1,6 +1,20 @@
 // Kepala, menu, dan kaki halaman. Dimuat langsung di <head> supaya tampil
 // bersama HTML pertama, tanpa kedip.
 (() => {
+  // Bahasa dipilih sebelum halaman digambar. ?lang=en bisa dipakai untuk membagikan versi Inggris.
+  let lang = new URLSearchParams(location.search).get('lang');
+  try {
+    if (lang) localStorage.setItem('kdf.v1.bahasa', JSON.stringify(lang === 'en' ? 'en' : 'id'));
+    else lang = JSON.parse(localStorage.getItem('kdf.v1.bahasa'));
+  } catch { /* penyimpanan diblokir, pakai bahasa Indonesia */ }
+  const html = document.documentElement;
+  if (lang === 'en') {
+    html.lang = 'en';
+    html.classList.add('tunggu');
+    setTimeout(() => html.classList.remove('tunggu'), 2500);
+  }
+  const en = html.lang === 'en';
+
   const ini = location.pathname.split('/').pop() || 'index.html';
   const kini = (f) => (ini === f ? ' aria-current="page"' : '');
   const nav = [['katalog.html', 'Katalog'], ['rancang.html', 'Rancang buket'], ['lacak.html', 'Lacak pesanan'], ['bantuan.html', 'Bantuan']];
@@ -34,6 +48,7 @@
           <a href="katalog.html?fokus=cari" aria-label="Cari bunga">${ik('cari')}</a>
           <a class="hanya-lebar" href="akun.html" aria-label="Akun dan favorit"${kini('akun.html')}>${ik('akun')}</a>
           <a href="keranjang.html" aria-label="Keranjang"${kini('keranjang.html')}>${ik('tas')}<b data-jumlah hidden>0</b></a>
+          <button class="tombol-bahasa" type="button" data-bahasa translate="no" aria-label="${en ? 'Ganti ke bahasa Indonesia' : 'Switch to English'}"><span${en ? '' : ' class="kini"'}>ID</span><span${en ? ' class="kini"' : ''}>EN</span></button>
           <button class="tombol-menu" type="button" aria-haspopup="dialog">Menu</button>
         </div>
       </div>
@@ -55,12 +70,12 @@
           <div><h2>Kunjungi</h2><p>Darussalam, Banda Aceh<br>Setiap hari, 09.00 sampai 21.00 WIB</p><p data-buka-toko class="status-toko"></p></div>
           <div><h2>Belanja</h2><a href="katalog.html">Semua buket</a><a href="katalog.html?hariini=1">Bisa hari ini</a><a href="rancang.html">Rancang buket</a><a href="keranjang.html">Keranjang</a></div>
           <div><h2>Bantuan</h2><a href="lacak.html">Lacak pesanan</a><a href="bantuan.html#pengiriman">Pengiriman</a><a href="bantuan.html#kebijakan">Penggantian dan refund</a><a href="bantuan.html#rawat">Merawat bunga</a></div>
-          <div><h2>Hubungi</h2><a href="#" data-chat>Chat di website</a><a href="#" data-chat="florist">Tanya florist</a><a href="akun.html">Akun saya</a><a href="admin.html">Panel admin</a></div>
+          <div><h2>Hubungi</h2><a href="#" data-chat>WhatsApp +62 823-6076-0559</a><a href="akun.html">Akun saya</a><a href="admin.html">Panel admin</a></div>
         </div>
         <p class="kaki-nama" aria-hidden="true">K&amp;D Floré</p>
         <p class="kaki-catatan">Situs ini masih versi demo. Harga, stok, promo, dan ulasan adalah contoh, pembayaran belum diproses, dan data pesanan hanya tersimpan di browser ini. Foto dari <a href="https://unsplash.com" rel="noopener">Unsplash</a>, <a href="bantuan.html#foto">daftar fotografer</a>.</p>
       </div>
-      <button class="chat-tombol" type="button" data-chat aria-label="Buka chat">${ik('chat')}<span>Chat</span></button>`;
+      <button class="chat-tombol" type="button" data-chat aria-label="Chat lewat WhatsApp">${ik('wa')}<span>WhatsApp</span></button>`;
     }
   });
 })();

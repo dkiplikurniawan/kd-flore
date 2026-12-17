@@ -44,16 +44,18 @@ label.tbl { cursor: pointer; }
 .tabel-isi [data-slot] { width: 70px !important; display: block; }
 .sel-foto { display: flex; align-items: center; gap: 14px; font-weight: 600; }
 .sel-foto img { width: 44px; height: 55px; object-fit: cover; }
-.inbox { max-width: 760px; display: grid; gap: 16px; }
-.inbox-isi { display: flex; flex-direction: column; gap: 8px; max-height: 56vh; overflow-y: auto; border: 1px solid var(--garis); background: #fff; padding: 18px; }
 
 @media (max-width: 900px) {
-  .angka-baris { grid-template-columns: 1fr 1fr; }
+  .angka-baris { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .angka-baris > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .angka-baris > div:nth-child(n+3) { border-top: 1px solid var(--garis); }
   .dua-kolom { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .angka-baris strong { font-size: 21px; }
+  .angka-baris > div { padding-right: 10px; }
+  .batang .nilai { font-size: 13px; }
+  .kol small { width: 100%; }
   .pesan-kartu { grid-template-columns: 64px 1fr; gap: 14px; }
   .pesan-kartu > img { width: 64px; height: 82px; }
   .batang { gap: 6px; }

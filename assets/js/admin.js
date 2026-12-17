@@ -1,10 +1,11 @@
 import { STATUS, SLOT, ONGKIR, KATEGORI, TOKO, WRAPPING, PITA } from './data.js';
 import { $, $$, urlFoto, rincianItem, kabar, kecilkan, esc } from './ui.js';
 import * as S from './store.js';
+import { t, lokal } from './bahasa.js';
 
 const kini = S.wib().tgl;
-const TAB = [['ringkasan', 'Ringkasan'], ['pesanan', 'Pesanan'], ['produk', 'Produk dan stok'], ['slot', 'Slot kirim'], ['promo', 'Promo'], ['chat', 'Chat'], ['pelanggan', 'Pelanggan']];
-let tab = TAB.some((t) => `#${t[0]}` === location.hash) ? location.hash.slice(1) : 'ringkasan';
+const TAB = [['ringkasan', 'Ringkasan'], ['pesanan', 'Pesanan'], ['produk', 'Produk dan stok'], ['slot', 'Slot kirim'], ['promo', 'Promo'], ['pelanggan', 'Pelanggan']];
+let tab = TAB.some((x) => `#${x[0]}` === location.hash) ? location.hash.slice(1) : 'ringkasan';
 let hari = kini;
 let cari = '';
 const panel = $('#panel');
@@ -39,14 +40,14 @@ if (!S.ambil('contoh', '')) isiContoh();
 const laku = (o) => !['bayar', 'batal'].includes(o.status);
 const namaStatus = (s) => ({ bayar: 'Belum dibayar', batal: 'Dibatalkan' })[s] || STATUS[S.urutanStatus(s)].nama;
 const fotoItem = (x) => (x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w: 200, ar: 0.8, fx: x.fx, fy: x.fy, z: x.z }));
-const ringkasRp = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt` : n >= 1e3 ? `${Math.round(n / 1e3)} rb` : String(n));
+const ringkasRp = (n) => (n >= 1e6 ? t('{n} jt', { n: (n / 1e6).toLocaleString(lokal, { maximumFractionDigits: 1 }) }) : n >= 1e3 ? t('{n} rb', { n: Math.round(n / 1e3) }) : String(n));
 
 const ISI = {
   ringkasan() {
     const semua = S.pesanan().filter(laku);
-    const tujuh = Array.from({ length: 7 }, (_, i) => S.tambahHari(kini, i - 6)).map((t) => {
-      const o = semua.filter((x) => x.tgl === t);
-      return { t, n: o.length, rp: o.reduce((a, x) => a + x.total, 0) };
+    const tujuh = Array.from({ length: 7 }, (_, i) => S.tambahHari(kini, i - 6)).map((hr) => {
+      const o = semua.filter((x) => x.tgl === hr);
+      return { t: hr, n: o.length, rp: o.reduce((a, x) => a + x.total, 0) };
     });
     const ini = tujuh[6];
     const maks = Math.max(1, ...tujuh.map((x) => x.rp));
@@ -63,11 +64,11 @@ const ISI = {
       <div><span>Masih harus dirangkai</span><strong>${perlu}</strong></div>
       <div><span>Rata-rata per pesanan, 7 hari</span><strong>${S.rupiah(jml7 ? total7 / jml7 : 0)}</strong></div></div>
     <div class="dua-kolom">
-      <section><h2>Omzet 7 hari terakhir</h2><p class="redup">Total ${S.rupiah(total7)} dari ${jml7} pesanan</p>
-        <div class="batang" role="img" aria-label="Grafik batang omzet tujuh hari terakhir">${tujuh.map((x, i) => `<div class="kol" tabindex="0" data-tip="${S.tglPanjang(x.t)}: ${S.rupiah(x.rp)}, ${x.n} pesanan"><span class="nilai">${x.rp === maks || i === 6 ? ringkasRp(x.rp) : ''}</span><i style="height:${(x.rp / maks) * 100}%"></i><small>${new Date(`${x.t}T12:00Z`).toLocaleDateString('id-ID', { weekday: 'short', timeZone: 'UTC' })}</small></div>`).join('')}</div>
+      <section><h2>Omzet 7 hari terakhir</h2><p class="redup">${t('Total {x} dari {n} pesanan', { x: S.rupiah(total7), n: jml7 })}</p>
+        <div class="batang" role="img" aria-label="Grafik batang omzet tujuh hari terakhir">${tujuh.map((x, i) => `<div class="kol" tabindex="0" data-tip="${S.tglPanjang(x.t)}: ${S.rupiah(x.rp)}, ${t('{n} pesanan', { n: x.n })}"><span class="nilai">${x.rp === maks || i === 6 ? ringkasRp(x.rp) : ''}</span><i style="height:${(x.rp / maks) * 100}%"></i><small>${new Date(`${x.t}T12:00Z`).toLocaleDateString(lokal, { weekday: 'short', timeZone: 'UTC' })}</small></div>`).join('')}</div>
         <details><summary class="taut">Lihat sebagai tabel</summary><table class="tabel"><thead><tr><th>Tanggal</th><th class="angka">Pesanan</th><th class="angka">Omzet</th></tr></thead><tbody>${tujuh.map((x) => `<tr><td>${S.tglPanjang(x.t)}</td><td class="angka">${x.n}</td><td class="angka">${S.rupiah(x.rp)}</td></tr>`).join('')}</tbody></table></details></section>
       <section><h2>Paling laku</h2><p class="redup">Jumlah terjual, 7 hari terakhir</p><div class="baring">${top.map(([n, v]) => `<div><span>${esc(n)}</span><i style="width:${(v / top[0][1]) * 100}%"></i><b>${v}</b></div>`).join('') || '<p>Belum ada penjualan.</p>'}</div></section></div>
-    <section style="margin-top:44px"><h2>Stok menipis</h2>${tipis.length ? `<table class="tabel"><thead><tr><th>Produk</th><th class="angka">Cukup untuk</th></tr></thead><tbody>${tipis.map((x) => `<tr><td>${esc(x.nama)}</td><td class="angka">${x.stok} rangkaian</td></tr>`).join('')}</tbody></table>` : '<p class="redup">Semua stok aman.</p>'}</section>
+    <section style="margin-top:44px"><h2>Stok menipis</h2>${tipis.length ? `<table class="tabel"><thead><tr><th>Produk</th><th class="angka">Cukup untuk</th></tr></thead><tbody>${tipis.map((x) => `<tr><td>${esc(x.nama)}</td><td class="angka">${t('{n} rangkaian', { n: x.stok })}</td></tr>`).join('')}</tbody></table>` : '<p class="redup">Semua stok aman.</p>'}</section>
     <p style="margin-top:36px" class="aksi-baris"><button class="tbl garis kecil" data-a="csv">Unduh laporan CSV</button><button class="taut" data-a="reset">Hapus data contoh</button></p>`;
   },
   pesanan() {
@@ -78,12 +79,12 @@ const ISI = {
       const i = S.urutanStatus(o.status);
       const lanjut = { masuk: 'Konfirmasi pesanan', konfirmasi: 'Mulai merangkai', dikirim: 'Tandai diterima' }[o.status];
       return `<article class="pesan-kartu"><img src="${fotoItem(o.items[0])}" alt="" width="96" height="120" loading="lazy"><div class="pesan-isi">
-        <div class="pesan-atas"><strong>${SLOT[o.slot]}</strong><span class="status s-${o.status}">${namaStatus(o.status)}</span></div>
-        <p>${o.items.map((x) => `<b>${esc(x.nama)}</b>${x.qty > 1 ? ` ×${x.qty}` : ''}${rincianItem(x) || x.detail ? `, ${esc([x.detail, rincianItem(x)].filter(Boolean).join(', ').toLowerCase())}` : ''}`).join('<br>')}</p>
+        <div class="pesan-atas"><strong>${S.slotNama(o.slot)}</strong><span class="status s-${o.status}">${namaStatus(o.status)}</span></div>
+        <p>${o.items.map((x) => `<b>${esc(x.nama)}</b>${x.qty > 1 ? ` ×${x.qty}` : ''}${rincianItem(x) ? `, ${esc(rincianItem(x).toLowerCase())}` : ''}`).join('<br>')}</p>
         ${o.items.some((x) => x.custom && x.foto?.startsWith('data:')) ? '<p class="redup">Ada foto referensi dari pembeli.</p>' : ''}
-        ${o.catatan || o.items.some((x) => x.catatan) ? `<p class="catatan">Catatan: ${esc([o.catatan, ...o.items.map((x) => x.catatan)].filter(Boolean).join(' '))}</p>` : ''}
-        ${o.revisi ? `<p class="catatan">Revisi: ${esc(o.revisi)}</p>` : ''}${o.komplain ? `<p class="catatan">Komplain: ${esc(o.komplain.teks)}${o.komplain.foto ? ' (ada foto)' : ''}</p>` : ''}
-        <p class="redup">${o.no}, ${o.metode === 'ambil' ? 'diambil di toko' : `untuk ${esc(o.penerima?.nama)}, ${esc(ONGKIR.find((z) => z.id === o.zona)?.nama)}`}${o.kejutan ? ', kejutan' : ''}</p>
+        ${o.catatan || o.items.some((x) => x.catatan) ? `<p class="catatan">${t('Catatan')}: ${esc([o.catatan, ...o.items.map((x) => x.catatan)].filter(Boolean).join(' '))}</p>` : ''}
+        ${o.revisi ? `<p class="catatan">${t('Revisi')}: ${esc(o.revisi)}</p>` : ''}${o.komplain ? `<p class="catatan">${t('Komplain')}: ${esc(o.komplain.teks)}${o.komplain.foto ? ` (${t('ada foto')})` : ''}</p>` : ''}
+        <p class="redup">${o.no}, ${o.metode === 'ambil' ? t('diambil di toko') : `${esc(t('untuk {x}', { x: o.penerima?.nama }))}, ${esc(t(ONGKIR.find((z) => z.id === o.zona)?.nama))}`}${o.kejutan ? `, ${t('kejutan')}` : ''}</p>
         <div class="aksi-baris">${lanjut ? `<button class="tbl kecil" data-a="maju" data-no="${o.no}">${lanjut}</button>` : ''}
           ${o.status === 'dirangkai' || o.status === 'preview' ? `<label class="tbl kecil${o.status === 'preview' ? ' garis' : ''}">${o.preview ? 'Ganti foto hasil' : 'Unggah foto hasil'}<input type="file" accept="image/*" data-foto="${o.no}" hidden></label>` : ''}
           ${o.status === 'dirangkai' ? `<button class="taut" data-a="maju" data-no="${o.no}">Pakai foto katalog</button>` : ''}
@@ -92,25 +93,19 @@ const ISI = {
           ${o.komplain && !o.komplain.beres ? `<button class="taut" data-a="ulang" data-no="${o.no}">Kirim ulang</button><button class="taut" data-a="refund" data-no="${o.no}">Refund</button>` : ''}</div></div></article>`;
     };
     return `<div class="alat"><label class="medan"><span>Tanggal kirim</span><input type="date" id="hari" value="${hari}"></label><label class="medan" style="flex:1"><span>Cari</span><input type="search" id="cari" placeholder="Nomor pesanan atau nama" value="${esc(cari)}"></label></div>
-      <p class="redup" style="margin-bottom:18px">${cari ? 'Hasil pencarian' : S.tglPanjang(hari)}, ${aktif.length} dikerjakan, ${beres.length} selesai. Diurutkan dari jam kirim paling awal.</p>
+      <p class="redup" style="margin-bottom:18px">${t('{x}, {a} dikerjakan, {b} selesai. Diurutkan dari jam kirim paling awal.', { x: cari ? t('Hasil pencarian') : S.tglPanjang(hari), a: aktif.length, b: beres.length })}</p>
       ${aktif.map(kartu).join('') || '<p class="kosong">Tidak ada antrean di tanggal ini.</p>'}
-      ${beres.length ? `<details style="margin-top:28px"><summary class="taut">Sudah selesai, ${beres.length} pesanan</summary>${beres.map(kartu).join('')}</details>` : ''}`;
+      ${beres.length ? `<details style="margin-top:28px"><summary class="taut">${t('Sudah selesai, {n} pesanan', { n: beres.length })}</summary>${beres.map(kartu).join('')}</details>` : ''}`;
   },
   produk() {
-    return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga dasar</th><th>Stok</th><th>Tampil</th></tr></thead><tbody>${S.produkAktif().map((p) => `<tr><td><span class="sel-foto"><img src="${urlFoto(p.foto, { w: 88, ar: 0.8, fx: p.fx, fy: p.fy, z: p.z })}" alt="" width="44" height="55" loading="lazy">${esc(p.nama)}</span></td><td>${KATEGORI.find((k) => k.id === p.kat).nama}</td><td><input type="number" step="5000" min="0" value="${p.harga}" data-p="${p.id}" data-k="harga" aria-label="Harga ${esc(p.nama)}"></td><td><input type="number" min="0" value="${p.stok}" data-p="${p.id}" data-k="stok" aria-label="Stok ${esc(p.nama)}"></td><td><label class="saklar"><input type="checkbox" data-p="${p.id}" data-k="aktif"${p.aktif ? ' checked' : ''} aria-label="Tampilkan ${esc(p.nama)}"></label></td></tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Perubahan langsung terlihat di katalog. Stok 0 membuat produk bertanda "Stok habis".</p>`;
+    return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga dasar</th><th>Stok</th><th>Tampil</th></tr></thead><tbody>${S.produkAktif().map((p) => `<tr><td><span class="sel-foto"><img src="${urlFoto(p.foto, { w: 88, ar: 0.8, fx: p.fx, fy: p.fy, z: p.z })}" alt="" width="44" height="55" loading="lazy">${esc(p.nama)}</span></td><td>${KATEGORI.find((k) => k.id === p.kat).nama}</td><td><input type="number" step="5000" min="0" value="${p.harga}" data-p="${p.id}" data-k="harga" aria-label="${t('Harga')} ${esc(t(p.nama))}"></td><td><input type="number" min="0" value="${p.stok}" data-p="${p.id}" data-k="stok" aria-label="${t('Stok')} ${esc(t(p.nama))}"></td><td><label class="saklar"><input type="checkbox" data-p="${p.id}" data-k="aktif"${p.aktif ? ' checked' : ''} aria-label="${t('Tampil')} ${esc(t(p.nama))}"></label></td></tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Perubahan langsung terlihat di katalog. Stok 0 membuat produk bertanda "Stok habis".</p>`;
   },
   slot() {
-    return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Tanggal</th>${SLOT.map((s) => `<th>${s}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: 7 }, (_, i) => S.tambahHari(kini, i)).map((t) => `<tr><td style="white-space:nowrap">${S.tglPanjang(t)}</td>${SLOT.map((_, i) => { const k = S.kuota()[t]?.[i] ?? TOKO.kuotaPerSlot; const isi = S.pesanan().filter((o) => o.tgl === t && o.slot === i && o.status !== 'batal').length; return `<td><input type="number" min="0" max="50" value="${k}" data-slot="${t}" data-i="${i}" aria-label="Kuota ${t} ${SLOT[i]}"><small class="redup">${isi} terisi</small></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Isi 0 untuk menutup slot, misalnya saat libur atau hari wisuda sudah penuh.</p>`;
+    return `<div class="gulir"><table class="tabel tabel-isi"><thead><tr><th>Tanggal</th>${SLOT.map((s) => `<th>${S.jam(s)}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: 7 }, (_, i) => S.tambahHari(kini, i)).map((hr) => `<tr><td style="white-space:nowrap">${S.tglPanjang(hr)}</td>${SLOT.map((_, i) => { const k = S.kuota()[hr]?.[i] ?? TOKO.kuotaPerSlot; const isi = S.pesanan().filter((o) => o.tgl === hr && o.slot === i && o.status !== 'batal').length; return `<td><input type="number" min="0" max="50" value="${k}" data-slot="${hr}" data-i="${i}" aria-label="${t('Kuota')} ${hr} ${S.slotNama(i)}"><small class="redup">${t('{n} terisi', { n: isi })}</small></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="redup" style="margin-top:18px">Isi 0 untuk menutup slot, misalnya saat libur atau hari wisuda sudah penuh.</p>`;
   },
   promo() {
-    return `<table class="tabel" style="max-width:820px"><thead><tr><th>Kode</th><th>Keterangan</th><th>Aktif</th></tr></thead><tbody>${S.promo().map((v, i) => `<tr><td><strong>${esc(v.kode)}</strong></td><td>${esc(v.teks)}</td><td><label class="saklar"><input type="checkbox" data-promo="${i}"${v.aktif ? ' checked' : ''} aria-label="Aktifkan ${esc(v.kode)}"></label></td></tr>`).join('')}</tbody></table>
+    return `<table class="tabel" style="max-width:820px"><thead><tr><th>Kode</th><th>Keterangan</th><th>Aktif</th></tr></thead><tbody>${S.promo().map((v, i) => `<tr><td><strong>${esc(v.kode)}</strong></td><td>${esc(S.teksPromo(v))}</td><td><label class="saklar"><input type="checkbox" data-promo="${i}"${v.aktif ? ' checked' : ''} aria-label="${t('Aktif')} ${esc(v.kode)}"></label></td></tr>`).join('')}</tbody></table>
     <form id="promo-baru" class="blok" style="max-width:820px;border:0;margin-top:20px"><h2>Kode baru</h2><div class="dua"><label class="medan"><span>Kode</span><input name="kode" required maxlength="16" pattern="[A-Za-z0-9]+" style="text-transform:uppercase"></label><label class="medan"><span>Jenis</span><select name="jenis"><option value="persen">Persen</option><option value="rupiah">Rupiah</option></select></label><label class="medan"><span>Nilai</span><input name="nilai" type="number" min="1" required></label><label class="medan"><span>Minimal belanja</span><input name="min" type="number" min="0" step="5000" value="100000" required></label></div><div><button class="tbl">Simpan kode</button></div></form>`;
-  },
-  chat() {
-    const d = S.ambil('chat', null);
-    if (!d || d.pesan.length < 2) return '<div class="kosong"><h2>Belum ada chat</h2><p>Chat dari website masuk ke sini, lengkap dengan foto referensi dan nomor pesanannya.</p></div>';
-    if (d.belumDibaca) { d.belumDibaca = 0; S.simpan('chat', d); }
-    return `<div class="inbox"><p class="redup">Pengunjung browser ini${d.order ? `, terkait pesanan ${d.order}` : ''}. ${d.mode === 'florist' ? 'Menunggu balasan florist.' : 'Masih dilayani jawaban otomatis.'}</p><div class="inbox-isi">${d.pesan.map((p) => `<div class="gelembung${p.dari === 'saya' ? '' : ' saya'}">${p.img ? `<img src="${esc(p.img)}" alt="Lampiran">` : ''}${esc(p.teks)}</div>`).join('')}</div><form id="balas" style="display:flex;gap:10px"><label class="medan" style="flex:1"><input name="t" placeholder="Balas sebagai florist" aria-label="Balas" autocomplete="off" required></label><button class="tbl kecil">Kirim</button></form></div>`;
   },
   pelanggan() {
     const m = new Map();
@@ -121,8 +116,7 @@ const ISI = {
 };
 
 function tampil() {
-  const belum = S.ambil('chat', {}).belumDibaca || 0;
-  $('#tab').innerHTML = TAB.map(([id, n]) => `<button type="button" role="tab" data-t="${id}" aria-selected="${id === tab}">${n}${id === 'chat' && belum && tab !== 'chat' ? ` (${belum})` : ''}</button>`).join('');
+  $('#tab').innerHTML = TAB.map(([id, n]) => `<button type="button" role="tab" data-t="${id}" aria-selected="${id === tab}">${n}</button>`).join('');
   panel.innerHTML = ISI[tab]();
 }
 $('#tab').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; history.replaceState(null, '', `#${tab}`); tampil(); } });
@@ -133,8 +127,8 @@ function cetak(jenis, o) {
   const kartu = o.items.filter((x) => x.kartu?.teks);
   if (jenis === 'kartu' && !kartu.length) return kabar('Pesanan ini tidak memakai kartu ucapan');
   k.innerHTML = jenis === 'kartu'
-    ? kartu.map((x) => `<div class="c-kartu"><p>${esc(x.kartu.teks)}</p>${x.kartu.dari && !o.kejutan ? `<small>dari ${esc(x.kartu.dari)}</small>` : ''}<em>K&amp;D Floré</em></div>`).join('')
-    : `<div class="c-label"><strong>K&amp;D Floré</strong><p>${o.no}</p><h3>${esc(o.penerima?.nama || 'Ambil di toko')}</h3><p>${esc(o.penerima?.hp || '')}</p><p>${esc(o.penerima?.alamat || '')}</p><p>${esc(ONGKIR.find((z) => z.id === o.zona)?.nama || '')}</p><p><b>${S.tglPanjang(o.tgl)}, ${SLOT[o.slot]}</b></p><p>${o.items.map((x) => esc(x.nama)).join(', ')}</p><p><b>${o.kejutan ? 'KEJUTAN: jangan sebut harga dan pengirim.' : ''} Jaga tegak, jangan ditumpuk.</b></p></div>`;
+    ? kartu.map((x) => `<div class="c-kartu"><p>${esc(x.kartu.teks)}</p>${x.kartu.dari && !o.kejutan ? `<small>${esc(t('dari {x}', { x: x.kartu.dari }))}</small>` : ''}<em>K&amp;D Floré</em></div>`).join('')
+    : `<div class="c-label"><strong>K&amp;D Floré</strong><p>${o.no}</p><h3>${esc(o.penerima?.nama || 'Ambil di toko')}</h3><p>${esc(o.penerima?.hp || '')}</p><p>${esc(o.penerima?.alamat || '')}</p><p>${esc(ONGKIR.find((z) => z.id === o.zona)?.nama || '')}</p><p><b>${S.tglPanjang(o.tgl)}, ${S.slotNama(o.slot)}</b></p><p>${o.items.map((x) => esc(t(x.nama))).join(', ')}</p><p><b>${o.kejutan ? `${t('KEJUTAN: jangan sebut harga dan pengirim.')} ` : ''}${t('Jaga tegak, jangan ditumpuk.')}</b></p></div>`;
   print();
 }
 panel.addEventListener('click', (e) => {
@@ -150,7 +144,7 @@ panel.addEventListener('click', (e) => {
   if (a === 'reset') { S.simpan('pesanan', S.pesanan().filter((x) => !x.contoh)); kabar('Data contoh dihapus'); }
   if (a === 'csv') {
     const aman = (s) => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-    const baris = [['Nomor', 'Tanggal', 'Jam', 'Produk', 'Pengirim', 'Status', 'Ongkir', 'Total'], ...S.pesanan().map((x) => [x.no, x.tgl, SLOT[x.slot], x.items.map((i) => i.nama).join(' + '), x.pengirim.nama, namaStatus(x.status), x.ongkir, x.total])];
+    const baris = [['Nomor', 'Tanggal', 'Jam', 'Produk', 'Pengirim', 'Status', 'Ongkir', 'Total'].map((x) => t(x)), ...S.pesanan().map((x) => [x.no, x.tgl, SLOT[x.slot], x.items.map((i) => t(i.nama)).join(' + '), x.pengirim.nama, t(namaStatus(x.status)), x.ongkir, x.total])];
     const u = URL.createObjectURL(new Blob(['\ufeff' + baris.map((r) => r.map(aman).join(',')).join('\n')], { type: 'text/csv' }));
     Object.assign(document.createElement('a'), { href: u, download: `laporan-kd-flore-${kini}.csv` }).click();
     setTimeout(() => URL.revokeObjectURL(u), 1000);
@@ -174,10 +168,9 @@ panel.addEventListener('submit', (e) => {
     const n = Number(d.nilai);
     if (d.jenis === 'persen' && n > 90) return kabar('Potongan persen maksimal 90');
     const min = Number(d.min);
-    S.simpan('promo', [...S.promo().filter((v) => v.kode !== d.kode.toUpperCase()), { kode: d.kode.toUpperCase(), jenis: d.jenis, nilai: n, min, aktif: true, teks: `Potongan ${d.jenis === 'persen' ? `${n}%` : S.rupiah(n)} untuk belanja mulai ${S.rupiah(min)}` }]);
+    S.simpan('promo', [...S.promo().filter((v) => v.kode !== d.kode.toUpperCase()), { kode: d.kode.toUpperCase(), jenis: d.jenis, nilai: n, min, aktif: true }]);
     kabar('Kode promo disimpan'); tampil();
   }
-  if (e.target.id === 'balas') { const c = S.ambil('chat', null); c.pesan.push({ dari: 'florist', teks: d.t, pada: Date.now() }); c.mode = 'florist'; S.simpan('chat', c); }
 });
 
 /* Tooltip grafik */
@@ -188,6 +181,5 @@ panel.addEventListener('focusin', tunjuk);
 panel.addEventListener('pointerleave', () => { tip.hidden = true; });
 
 S.pantau('pesanan', () => ['ringkasan', 'pesanan', 'slot', 'pelanggan'].includes(tab) && tampil());
-S.pantau('chat', tampil);
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ISI[h]) { tab = h; tampil(); } });
 tampil();

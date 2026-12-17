@@ -1,23 +1,25 @@
 import { ONGKIR, STATUS } from './data.js';
 import { $, $$, kartuProduk, kabar, esc } from './ui.js';
 import * as S from './store.js';
+import { t } from './bahasa.js';
 
 const TAB = [['pesanan', 'Pesanan'], ['favorit', 'Favorit'], ['alamat', 'Alamat penerima'], ['tanggal', 'Tanggal penting']];
-let kini = TAB.some((t) => `#${t[0]}` === location.hash) ? location.hash.slice(1) : 'pesanan';
+let kini = TAB.some((x) => `#${x[0]}` === location.hash) ? location.hash.slice(1) : 'pesanan';
 const panel = $('#panel');
-const kosong = (h, p, ke, t) => `<div class="kosong" style="padding-top:20px"><h2>${h}</h2><p>${p}</p>${ke ? `<a class="tbl" href="${ke}">${t}</a>` : ''}</div>`;
+const kosong = (h, p, ke, tombol) => `<div class="kosong" style="padding-top:20px"><h2>${h}</h2><p>${p}</p>${ke ? `<a class="tbl" href="${ke}">${tombol}</a>` : ''}</div>`;
 
 function hariLagi(bln) { // 'MM-DD'
   const { tgl } = S.wib();
-  let t = `${tgl.slice(0, 4)}-${bln}`;
-  if (t < tgl) t = `${Number(tgl.slice(0, 4)) + 1}-${bln}`;
-  return { tgl: t, n: Math.round((Date.parse(t) - Date.parse(tgl)) / 864e5) };
+  let d = `${tgl.slice(0, 4)}-${bln}`;
+  if (d < tgl) d = `${Number(tgl.slice(0, 4)) + 1}-${bln}`;
+  return { tgl: d, n: Math.round((Date.parse(d) - Date.parse(tgl)) / 864e5) };
 }
+const judul = (x) => t('{acara} {nama}', { acara: t(x.acara), nama: x.nama });
 const ISI = {
   pesanan() {
     const o = S.ambil('milikku', []).map(S.cariPesanan).filter(Boolean);
     if (!o.length) return kosong('Belum ada pesanan', 'Pesanan yang kamu buat di browser ini muncul di sini.', 'katalog.html', 'Lihat katalog');
-    return `<div class="daftar">${o.map((x) => `<a href="lacak.html?no=${x.no}" style="text-decoration:none"><span><strong>${esc(x.items.map((i) => i.nama).join(', '))}</strong><br><span class="redup">${x.no}, ${S.tglPanjang(x.tgl)}</span></span><span style="text-align:right">${S.rupiah(x.total)}<br><span class="redup">${({ bayar: 'Menunggu pembayaran', batal: 'Dibatalkan' })[x.status] || STATUS[S.urutanStatus(x.status)].nama}</span></span></a>`).join('')}</div>`;
+    return `<div class="daftar">${o.map((x) => `<a href="lacak.html?no=${x.no}" style="text-decoration:none"><span><strong>${esc(x.items.map((i) => t(i.nama)).join(', '))}</strong><br><span class="redup">${x.no}, ${S.tglPanjang(x.tgl)}</span></span><span style="text-align:right">${S.rupiah(x.total)}<br><span class="redup">${({ bayar: 'Menunggu pembayaran', batal: 'Dibatalkan' })[x.status] || STATUS[S.urutanStatus(x.status)].nama}</span></span></a>`).join('')}</div>`;
   },
   favorit() {
     const p = S.favorit().map(S.cariProduk).filter(Boolean);
@@ -25,13 +27,13 @@ const ISI = {
   },
   alamat() {
     const a = S.ambil('alamat', []);
-    return `${a.length ? `<div class="daftar" style="max-width:720px;margin-bottom:44px">${a.map((x, i) => `<div><span><strong>${esc(x.nama)}</strong><br><span class="redup">${esc(x.alamat)}, ${esc(ONGKIR.find((o) => o.id === x.zona)?.nama)}<br>${esc(x.hp)}</span></span><button class="taut" data-hapus="alamat" data-i="${i}">Hapus</button></div>`).join('')}</div>` : ''}
+    return `${a.length ? `<div class="daftar" style="max-width:720px;margin-bottom:44px">${a.map((x, i) => `<div><span translate="no"><strong>${esc(x.nama)}</strong><br><span class="redup">${esc(x.alamat)}, ${esc(t(ONGKIR.find((o) => o.id === x.zona)?.nama))}<br>${esc(x.hp)}</span></span><button class="taut" data-hapus="alamat" data-i="${i}">Hapus</button></div>`).join('')}</div>` : ''}
     <form data-f="alamat" class="blok" style="max-width:720px;border:0"><h2>Tambah alamat</h2><div class="dua"><label class="medan"><span>Nama penerima</span><input name="nama" required></label><label class="medan"><span>Nomor penerima</span><input name="hp" type="tel" required></label></div><label class="medan"><span>Kecamatan</span><select name="zona">${ONGKIR.map((o) => `<option value="${o.id}">${esc(o.nama)}</option>`).join('')}</select></label><label class="medan"><span>Alamat lengkap</span><textarea name="alamat" required></textarea></label><div><button class="tbl">Simpan alamat</button></div></form>`;
   },
   tanggal() {
-    const t = S.ambil('tanggal', []).map((x, i) => ({ ...x, i, ...hariLagi(x.bln) })).sort((a, b) => a.n - b.n);
-    return `${t.length ? `<div class="daftar" style="max-width:720px;margin-bottom:44px">${t.map((x) => `<div><span><strong>${esc(x.acara)} ${esc(x.nama)}</strong><br><span class="redup">${S.tglPanjang(x.tgl)}, ${x.n === 0 ? 'hari ini' : `${x.n} hari lagi`}</span></span><span class="aksi-baris"><button class="taut" data-ics="${x.i}">Pasang di kalender</button><button class="taut" data-hapus="tanggal" data-i="${x.i}">Hapus</button></span></div>`).join('')}</div>` : ''}
-    <form data-f="tanggal" class="blok" style="max-width:720px;border:0"><h2>Tambah tanggal</h2><p class="redup">Simpan sekali, lalu pasang di kalender HP. Pengingatnya berbunyi 5 hari sebelumnya, setiap tahun.</p><div class="dua"><label class="medan"><span>Untuk siapa</span><input name="nama" required placeholder="Mamak, Kak Rina"></label><label class="medan"><span>Acara</span><select name="acara"><option>Ulang tahun</option><option>Anniversary</option><option>Wisuda</option><option>Hari penting</option></select></label></div><label class="medan" style="max-width:280px"><span>Tanggal</span><input type="date" name="tgl" required></label><div><button class="tbl">Simpan tanggal</button></div></form>`;
+    const daftar = S.ambil('tanggal', []).map((x, i) => ({ ...x, i, ...hariLagi(x.bln) })).sort((a, b) => a.n - b.n);
+    return `${daftar.length ? `<div class="daftar" style="max-width:720px;margin-bottom:44px">${daftar.map((x) => `<div><span><strong translate="no">${esc(judul(x))}</strong><br><span class="redup">${S.tglPanjang(x.tgl)}, ${x.n === 0 ? t('hari ini') : t('{n} hari lagi', { n: x.n })}</span></span><span class="aksi-baris"><button class="taut" data-ics="${x.i}">Pasang di kalender</button><button class="taut" data-hapus="tanggal" data-i="${x.i}">Hapus</button></span></div>`).join('')}</div>` : ''}
+    <form data-f="tanggal" class="blok" style="max-width:720px;border:0"><h2>Tambah tanggal</h2><p class="redup">Simpan sekali, lalu pasang di kalender HP. Pengingatnya berbunyi 5 hari sebelumnya, setiap tahun.</p><div class="dua"><label class="medan"><span>Untuk siapa</span><input name="nama" required placeholder="Mamak, Kak Rina"></label><label class="medan"><span>Acara</span><select name="acara">${['Ulang tahun', 'Anniversary', 'Wisuda', 'Hari penting'].map((a) => `<option value="${a}">${a}</option>`).join('')}</select></label></div><label class="medan" style="max-width:280px"><span>Tanggal</span><input type="date" name="tgl" required></label><div><button class="tbl">Simpan tanggal</button></div></form>`;
   },
 };
 function tampil() {
@@ -53,9 +55,9 @@ panel.addEventListener('click', (e) => {
   if (h) { S.simpan(h.dataset.hapus, S.ambil(h.dataset.hapus, []).filter((_, i) => i !== Number(h.dataset.i))); tampil(); }
   if (c) {
     const x = S.ambil('tanggal', [])[c.dataset.ics];
-    const t = hariLagi(x.bln).tgl.replaceAll('-', '');
+    const tgl = hariLagi(x.bln).tgl.replaceAll('-', '');
     const aman = (s) => s.replace(/[\\,;]/g, ' ').replace(/\s+/g, ' ');
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KD Flore//ID', 'BEGIN:VEVENT', `UID:${t}-${c.dataset.ics}@kd-flore`, `DTSTAMP:${t}T000000Z`, `DTSTART;VALUE=DATE:${t}`, 'RRULE:FREQ=YEARLY', `SUMMARY:${aman(`${x.acara} ${x.nama}`)}`, 'DESCRIPTION:Waktunya pesan bunga di K&D Floré', 'BEGIN:VALARM', 'TRIGGER:-P5D', 'ACTION:DISPLAY', `DESCRIPTION:${aman(`${x.acara} ${x.nama} 5 hari lagi`)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KD Flore//ID', 'BEGIN:VEVENT', `UID:${tgl}-${c.dataset.ics}@kd-flore`, `DTSTAMP:${tgl}T000000Z`, `DTSTART;VALUE=DATE:${tgl}`, 'RRULE:FREQ=YEARLY', `SUMMARY:${aman(judul(x))}`, `DESCRIPTION:${t('Waktunya pesan bunga di K&D Floré')}`, 'BEGIN:VALARM', 'TRIGGER:-P5D', 'ACTION:DISPLAY', `DESCRIPTION:${aman(`${judul(x)}, ${t('{n} hari lagi', { n: 5 })}`)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     a.download = 'pengingat-kd-flore.ics';

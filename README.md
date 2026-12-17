@@ -18,7 +18,9 @@ Website toko buket untuk Darussalam, Banda Aceh. Pembeli memilih atau merancang 
 | `lacak.html` | Status, persetujuan foto, revisi, ubah jadwal, batal, komplain, ulasan |
 | `akun.html` | Riwayat, favorit, alamat, pengingat tanggal penting ke kalender |
 | `bantuan.html` | Ongkir, kebijakan, perawatan, data pribadi, kredit foto |
-| `admin.html` | Antrean florist, cetak kartu dan label, stok, slot, promo, chat, pelanggan, laporan |
+| `admin.html` | Antrean florist, cetak kartu dan label, stok, slot, promo, pelanggan, laporan |
+
+Semua halaman tersedia dalam bahasa Indonesia dan Inggris lewat tombol **ID EN** di kanan atas. Untuk membagikan versi Inggris, tambahkan `?lang=en` di alamatnya.
 
 ## Menjalankan di komputer
 
@@ -34,7 +36,8 @@ Buka alamat yang muncul. Membuka `index.html` langsung dari folder tidak bisa ka
 
 Semua isi ada di [`assets/js/data.js`](assets/js/data.js).
 
-- **Nomor WhatsApp:** isi `TOKO.whatsapp` dengan format `62xxxxxxxxxx`.
+- **Nomor WhatsApp:** `TOKO.whatsapp`, format `62xxxxxxxxxx`. Semua tombol chat menuju nomor ini. Nomor yang tertulis di kaki halaman ada di `assets/js/layout.js`.
+- **Terjemahan Inggris:** [`assets/js/en.js`](assets/js/en.js). Kalau teks Indonesia diubah, ubah juga kuncinya di sini.
 - **Produk dan harga:** daftar `PRODUK`.
 - **Ongkir, promo, jam buka, FAQ:** `ONGKIR`, `PROMO_AWAL`, `TOKO`, `FAQ`.
 - **Foto toko sendiri:** ganti ID di `FOTO`. Untuk foto lokal, sesuaikan `urlFoto()` di `assets/js/ui.js`.

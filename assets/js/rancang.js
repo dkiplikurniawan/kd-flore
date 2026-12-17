@@ -1,6 +1,7 @@
 import { FOTO, WRAPPING, PITA, TAMBAHAN, NUANSA } from './data.js';
 import { $, foto, kabar, wa, kecilkan, esc } from './ui.js';
 import * as S from './store.js';
+import { t as tr } from './bahasa.js';
 
 const BENTUK = [
   { id: 'buket', nama: 'Buket genggam' },
@@ -30,7 +31,7 @@ form.innerHTML = `<div>
   <section class="blok"><h2>Bentuk</h2><div class="pilih">${BENTUK.map((b) => `<label><input type="radio" name="bentuk" value="${b.id}"${b.id === (url.get('bentuk') || 'buket') ? ' checked' : ''}><span class="k">${b.nama}</span></label>`).join('')}</div>
     <p class="bantu" id="ket-uang" hidden>Budget di bawah adalah biaya bunga dan jasa rangkai. Uangnya kamu serahkan di toko atau transfer terpisah, dan dihitung bersama sebelum dirangkai.</p></section>
   <section class="blok"><h2>Bunga utama</h2><p class="bantu">Pilih sampai tiga. Kosongkan kalau mau dipilihkan florist.</p>
-    <div class="bunga-pilih">${TANGKAI.map((t) => `<label><input type="checkbox" name="bunga" value="${esc(t.nama)}"><span class="lengkung">${foto(t.foto, { sizes: '160px', lebar: [160, 320], fx: t.fx, fy: t.fy, z: t.z })}</span><span>${esc(t.nama)}</span><small>${S.rupiah(t.harga)} per tangkai</small></label>`).join('')}</div></section>
+    <div class="bunga-pilih">${TANGKAI.map((t) => `<label><input type="checkbox" name="bunga" value="${esc(t.nama)}"><span class="lengkung">${foto(t.foto, { sizes: '160px', lebar: [160, 320], fx: t.fx, fy: t.fy, z: t.z })}</span><span>${esc(t.nama)}</span><small>${tr('{x} per tangkai', { x: S.rupiah(t.harga) })}</small></label>`).join('')}</div></section>
   <section class="blok"><h2>Warna</h2><div class="medan"><span>Nuansa bunga</span><div class="pilih">${warna('nuansa', [{ nama: 'Pilihkan florist', hex: 'conic-gradient(#8E1B2E,#E7A3B2,#E5B93C,#8A6BA8,#8E1B2E)' }, ...NUANSA], 0)}</div></div>
     <div class="medan"><span>Kertas</span><div class="pilih">${warna('wrap', WRAPPING, 0)}</div></div>
     <div class="medan"><span>Pita</span><div class="pilih">${warna('pita', PITA, 0)}</div></div></section>
@@ -53,7 +54,8 @@ function isiKira(f) {
   const n = Math.floor((f.budget - JASA) / rata);
   if (n < 1) return 'Budget ini belum cukup untuk satu tangkai dan jasa rangkai. Geser sedikit ke kanan.';
   const ukuran = f.budget < 120000 ? 'kecil' : f.budget < 250000 ? 'sedang' : f.budget < 450000 ? 'besar' : 'sangat besar';
-  return `Kira-kira ${n} tangkai ${dipilih.length ? dipilih.map((x) => x.nama.toLowerCase()).join(' dan ') : 'campuran'}, ukuran ${ukuran}, sudah termasuk jasa rangkai.`;
+  const bunga = dipilih.length ? dipilih.map((x) => tr(x.nama).toLowerCase()).join(tr(' dan ')) : tr('campuran');
+  return tr('Kira-kira {n} tangkai {bunga}, ukuran {ukuran}, sudah termasuk jasa rangkai.', { n, bunga, ukuran: tr(ukuran) });
 }
 const total = (f) => f.budget + S.hargaTambahan(f.tambahan);
 function tampil() {
@@ -62,7 +64,7 @@ function tampil() {
   $('#ket-uang').hidden = f.bentuk !== 'uang';
   $('#budget-angka').textContent = S.rupiah(f.budget);
   $('#perkiraan').textContent = isiKira(f);
-  const b = [['Bentuk', BENTUK.find((x) => x.id === f.bentuk).nama], ['Bunga', f.bunga.join(', ') || 'Pilihan florist'], ['Nuansa', f.nuansa], ['Kertas', f.wrap], ['Pita', f.pita], ['Referensi', referensi ? 'Terlampir' : 'Belum ada'], ['Tambahan', f.tambahan.map((i) => TAMBAHAN.find((t) => t.id === i).nama).join(', ') || 'Tidak ada']];
+  const b = [['Bentuk', BENTUK.find((x) => x.id === f.bentuk).nama], ['Bunga', f.bunga.map((x) => tr(x)).join(', ') || 'Pilihan florist'], ['Nuansa', f.nuansa], ['Kertas', f.wrap], ['Pita', f.pita], ['Referensi', referensi ? 'Terlampir' : 'Belum ada'], ['Tambahan', f.tambahan.map((i) => tr(TAMBAHAN.find((t) => t.id === i).nama)).join(', ') || 'Tidak ada']];
   $('#ringkas').innerHTML = b.map(([k, v]) => `<div><dt>${k}</dt><dd style="text-align:right">${esc(v)}</dd></div>`).join('') + `<div class="total"><dt>Total</dt><dd>${S.rupiah(total(f))}</dd></div>`;
 }
 form.addEventListener('input', tampil);
@@ -78,11 +80,21 @@ $('#ref').addEventListener('change', async (e) => {
   tampil();
 });
 
-const ringkasTeks = (f) => `Halo K&D Floré, saya mau konsultasi buket custom.\nBentuk: ${BENTUK.find((x) => x.id === f.bentuk).nama}\nBunga: ${f.bunga.join(', ') || 'pilihan florist'}\nNuansa: ${f.nuansa}\nKertas dan pita: ${f.wrap}, ${f.pita}\nBudget: ${S.rupiah(f.budget)}${f.catatan ? `\nCatatan: ${f.catatan}` : ''}`;
-
-$('#diskusi').onclick = async () => {
-  const m = await import('./chat.js');
-  m.buka('florist', { teks: ringkasTeks(baca()), img: referensi });
+// WhatsApp hanya menerima teks lewat tautan, jadi fotonya dilampirkan pembeli di sana.
+$('#diskusi').onclick = () => {
+  const f = baca();
+  const b = [
+    tr('Halo K&D Floré, saya mau konsultasi buket custom.'),
+    `${tr('Bentuk')}: ${tr(BENTUK.find((x) => x.id === f.bentuk).nama)}`,
+    `${tr('Bunga')}: ${f.bunga.map((x) => tr(x)).join(', ') || tr('Pilihan florist')}`,
+    `${tr('Nuansa')}: ${tr(f.nuansa)}`,
+    `${tr('Kertas')}: ${tr(f.wrap)}, ${tr('Pita').toLowerCase()}: ${tr(f.pita)}`,
+    `${tr('Budget')}: ${S.rupiah(f.budget)}`,
+    f.catatan && `${tr('Catatan')}: ${f.catatan}`,
+    referensi && tr('Foto referensinya saya kirim setelah pesan ini.'),
+  ].filter(Boolean).join('\n');
+  open(wa(b), '_blank', 'noopener');
+  if (referensi) kabar('Lampirkan foto referensimu di WhatsApp ya');
 };
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -92,7 +104,7 @@ form.addEventListener('submit', (e) => {
   S.tambahKeranjang({
     pid: 'custom', custom: true, nama: `${BENTUK.find((x) => x.id === f.bentuk).nama} custom`, foto: referensi || FOTO[utama?.foto || 'campurTangan'], fx: utama?.fx, fy: utama?.fy,
     ukuran: '', wrap: f.wrap, pita: f.pita, tambahan: f.tambahan, tambahanNama: f.tambahan.map((i) => TAMBAHAN.find((t) => t.id === i).nama),
-    detail: `${f.bunga.join(', ') || 'Bunga pilihan florist'}, nuansa ${f.nuansa.toLowerCase()}`, catatan: f.catatan, po,
+    bunga: f.bunga, nuansa: f.nuansa, catatan: f.catatan, po,
     kartu: { teks: f.teks, dari: '' }, harga: total(f), qty: 1,
   });
   kabar('Rancanganmu masuk keranjang', { ke: 'keranjang.html', teks: 'Lihat keranjang' });

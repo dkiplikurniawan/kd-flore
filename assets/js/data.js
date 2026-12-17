@@ -5,9 +5,8 @@ export const TOKO = {
   nama: 'K&D FLORÉ',
   kota: 'Banda Aceh',
   alamat: 'Darussalam, Banda Aceh',
-  // Isi dengan format 62xxxxxxxxxx. Selama kosong, tombol WhatsApp membuka
-  // pilihan kontak dengan pesan yang sudah terisi.
-  whatsapp: '',
+  // Semua tombol chat membuka WhatsApp ke nomor ini. Format 62xxxxxxxxxx.
+  whatsapp: '6282360760559',
   buka: 9,
   tutup: 21,
   batasHariIni: 15, // pesanan same-day ditutup jam 15.00 WIB
@@ -189,9 +188,9 @@ export const ONGKIR = [
 export const SLOT = ['09.00–11.00', '11.00–13.00', '13.00–15.00', '15.00–17.00', '17.00–19.00', '19.00–21.00'];
 
 export const PROMO_AWAL = [
-  { kode: 'WISUDA10', jenis: 'persen', nilai: 10, min: 100000, teks: 'Potongan 10% untuk belanja mulai Rp100.000', aktif: true },
-  { kode: 'KDBARU', jenis: 'rupiah', nilai: 15000, min: 120000, teks: 'Potongan Rp15.000 untuk pesanan pertama', aktif: true },
-  { kode: 'ANTARDEKAT', jenis: 'ongkir', nilai: 8000, min: 150000, teks: 'Gratis ongkir Darussalam, mulai Rp150.000', aktif: true },
+  { kode: 'WISUDA10', jenis: 'persen', nilai: 10, min: 100000, aktif: true },
+  { kode: 'KDBARU', jenis: 'rupiah', nilai: 15000, min: 120000, aktif: true },
+  { kode: 'ANTARDEKAT', jenis: 'ongkir', nilai: 8000, min: 150000, aktif: true },
 ];
 
 export const BAYAR = [
@@ -216,5 +215,5 @@ export const FAQ = [
   { t: 'Penerima bisa tahu harganya?', j: 'Tidak, kalau kamu menyalakan "Kirim sebagai kejutan" saat checkout. Nota di dalam paket hanya berisi nama buket dan pesan kartu. Nomormu juga bisa dirahasiakan.' },
   { t: 'Buket datang layu atau rusak, lalu bagaimana?', j: 'Kirim foto lewat halaman lacak pesanan paling lambat 3 jam setelah diterima. Pilihannya kirim ulang di hari yang sama atau dana kembali.' },
   { t: 'Boleh ganti jadwal atau batal?', j: 'Boleh, gratis, selama statusnya belum "Sedang dirangkai". Setelah itu bunga sudah dipotong, jadi hanya jadwal antar yang bisa digeser.' },
-  { t: 'Bisa kirim foto referensi dari Instagram?', j: 'Bisa. Unggah fotonya di halaman Rancang buket atau lewat chat, sebutkan budget, lalu florist membalas dengan versi yang bisa dibuat dari stok yang ada.' },
+  { t: 'Bisa kirim foto referensi dari Instagram?', j: 'Bisa. Unggah fotonya di halaman Rancang buket atau kirim lewat WhatsApp, sebutkan budget, lalu florist membalas dengan versi yang bisa dibuat dari stok yang ada.' },
 ];

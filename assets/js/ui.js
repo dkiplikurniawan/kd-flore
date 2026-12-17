@@ -1,6 +1,7 @@
 // Potongan antarmuka yang dipakai di banyak halaman.
 import { FOTO, TOKO } from './data.js';
 import * as S from './store.js';
+import { t, bahasa } from './bahasa.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,17 +23,17 @@ export function foto(nama, { alt = '', sizes = '100vw', ar = 0.8, lebar = [320, 
 /* ---------- Kartu produk ---------- */
 export function tanda(p) {
   if (p.stok < 1) return '<span class="tanda habis">Stok habis</span>';
-  if (!p.hariIni) return `<span class="tanda">Pre-order ${p.po} hari</span>`;
+  if (!p.hariIni) return `<span class="tanda">${t('Pre-order {n} hari', { n: p.po })}</span>`;
   return S.masihHariIni() ? '<span class="tanda bisa">Bisa hari ini</span>' : '<span class="tanda">Bisa besok</span>';
 }
 export function kartuProduk(p, { sizes = '(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw', cepat = false } = {}) {
   const suka = S.favorit().includes(p.id);
   return `<article class="kartu">
     <a class="kartu-foto" href="produk.html?id=${p.id}">${foto(p.foto, { alt: p.sub, sizes, fx: p.fx, fy: p.fy, z: p.z, cepat })}</a>
-    <button class="suka" data-suka="${p.id}" aria-pressed="${suka}" aria-label="Simpan ${esc(p.nama)} ke favorit">${ikon('hati')}</button>
+    <button class="suka" data-suka="${p.id}" aria-pressed="${suka}" aria-label="${esc(t('Simpan {x} ke favorit', { x: t(p.nama) }))}">${ikon('hati')}</button>
     <h3><a href="produk.html?id=${p.id}">${esc(p.nama)}</a></h3>
     <p class="kartu-sub">${esc(p.sub)}</p>
-    <p class="kartu-kaki"><span>${p.ukuran ? 'Mulai ' : ''}${S.rupiah(p.harga)}</span>${tanda(p)}</p>
+    <p class="kartu-kaki"><span>${p.ukuran ? t('Mulai {x}', { x: S.rupiah(p.harga) }) : S.rupiah(p.harga)}</span>${tanda(p)}</p>
   </article>`;
 }
 document.addEventListener('click', (e) => {
@@ -85,15 +86,16 @@ export async function kecilkan(file, maks = 900) {
 
 /* ---------- Ringkasan satu item ---------- */
 export function rincianItem(x) {
-  const b = [];
-  if (x.ukuran) b.push(`Ukuran ${x.ukuran}`);
-  if (x.wrap) b.push(`kertas ${x.wrap.toLowerCase()}`);
-  if (x.pita) b.push(`pita ${x.pita.toLowerCase()}`);
-  if (x.tambahanNama?.length) b.push(`tambah ${x.tambahanNama.join(', ').toLowerCase()}`);
+  const b = x.custom ? [`${x.bunga?.map((n) => t(n)).join(', ') || t('Bunga pilihan florist')}`, t('nuansa {x}', { x: t(x.nuansa || 'Pilihkan florist').toLowerCase() })] : [];
+  const kecil = (s) => t(s).toLowerCase();
+  if (x.ukuran) b.push(t('Ukuran {x}', { x: x.ukuran }));
+  if (x.wrap) b.push(t('kertas {x}', { x: kecil(x.wrap) }));
+  if (x.pita) b.push(t('pita {x}', { x: kecil(x.pita) }));
+  if (x.tambahanNama?.length) b.push(t('tambah {x}', { x: x.tambahanNama.map(kecil).join(', ') }));
   return b.join(', ');
 }
 
-/* ---------- Angka di kepala halaman dan chat ---------- */
+/* ---------- Angka di kepala halaman ---------- */
 function hitungKepala() {
   const n = S.jumlahKeranjang();
   $$('[data-jumlah]').forEach((el) => { el.textContent = n; el.hidden = !n; });
@@ -102,16 +104,33 @@ hitungKepala();
 S.pantau('keranjang', hitungKepala);
 
 $$('[data-buka-toko]').forEach((el) => {
-  el.textContent = S.tokoBuka() ? `Buka sampai ${TOKO.tutup}.00 WIB` : `Tutup, buka lagi ${String(TOKO.buka).padStart(2, '0')}.00 WIB`;
+  el.textContent = S.tokoBuka() ? t('Buka sampai {j} WIB', { j: S.jam(`${TOKO.tutup}.00`) }) : t('Tutup, buka lagi {j} WIB', { j: S.jam(`${String(TOKO.buka).padStart(2, '0')}.00`) });
   el.classList.toggle('buka', S.tokoBuka());
 });
 
-// Modul chat baru diunduh saat dibuka, jadi tidak membebani halaman.
-export async function bukaChat(isi) {
-  const m = await import('./chat.js');
-  m.buka(isi);
+/* ---------- Tombol chat: langsung ke WhatsApp toko ----------
+   data-chat=""            pertanyaan umum
+   data-chat="produk:id"   menyertakan nama, harga, dan tautan buket
+   data-chat="order:no"    menyertakan nomor pesanan */
+function pesanChat(isi = '') {
+  const [jenis, nilai] = isi.split(':');
+  const p = jenis === 'produk' && S.cariProduk(nilai);
+  if (p) return `${t('Halo K&D Floré, saya tertarik dengan {x} ({harga}). Apakah masih tersedia?', { x: t(p.nama), harga: S.rupiah(p.harga) })}\n${location.origin}${location.pathname}?id=${p.id}`;
+  if (jenis === 'order') return t('Halo K&D Floré, saya mau tanya soal pesanan {x}.', { x: nilai });
+  return t('Halo K&D Floré, saya mau tanya soal buket.');
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-chat]');
-  if (b) { e.preventDefault(); bukaChat(b.dataset.chat || undefined); }
+  if (!b) return;
+  e.preventDefault();
+  open(wa(pesanChat(b.dataset.chat)), '_blank', 'noopener');
+});
+
+/* ---------- Ganti bahasa ---------- */
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-bahasa]')) return;
+  S.simpan('bahasa', bahasa === 'en' ? 'id' : 'en');
+  const u = new URL(location.href);
+  u.searchParams.delete('lang');
+  location.replace(u);
 });

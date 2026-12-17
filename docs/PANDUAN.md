@@ -89,10 +89,13 @@ Pilih dari katalog      atau   Rancang buket
 
 ## 4. Chat, konsultasi, dan layanan pelanggan
 
-- **Kanal:** chat di website dan tombol WhatsApp dengan pesan yang sudah terisi.
-- **Jawaban otomatis:** jam buka, area dan ongkir, waktu pengerjaan, status berdasarkan nomor pesanan, arti bunga, rekomendasi sesuai budget ("budget 100rb").
+- **Kanal:** semua tombol chat langsung membuka WhatsApp toko, +62 823-6076-0559, dengan pesan yang sudah terisi.
+- **Isi pesan menyesuaikan halaman:** nama, harga, dan tautan buket dari halaman produk. Nomor pesanan dari halaman lacak. Seluruh pilihan dan budget dari halaman Rancang buket.
+- **Pertanyaan umum:** jam buka, area dan ongkir, waktu pengerjaan, dan kebijakan dijawab di halaman Bantuan. Arti bunga ada di beranda dan halaman produk.
 - **Florist:** menerima foto referensi, membahas warna dan budget, merevisi teks kartu, dan menawarkan pengganti saat bunga kosong.
-- **Pendukung:** lampiran gambar, status jam aktif dengan target balas 10 menit, dan riwayat yang terhubung ke nomor pesanan.
+- **Jawaban otomatis:** bisa diatur di aplikasi WhatsApp Business lewat pesan sambutan, pesan di luar jam buka, dan balasan cepat.
+
+Tautan WhatsApp hanya bisa membawa teks. Foto referensi dilampirkan pembeli sendiri di dalam chat.
 
 ## 5. Pengiriman dan kebijakan
 
@@ -116,13 +119,14 @@ Pilih dari katalog      atau   Rancang buket
 - **Pesanan:** antrean diurutkan dari jam kirim paling awal, unggah foto hasil, cetak kartu ucapan, cetak label kurir, tangani komplain.
 - **Produk dan stok:** harga, jumlah rangkaian yang bisa dibuat, tampil atau sembunyi. Stok berkurang setelah pesanan dibayar.
 - **Slot kirim:** kuota per dua jam untuk 7 hari ke depan.
-- **Promo, chat, pelanggan:** kode potongan, balasan florist, riwayat belanja tiap pelanggan.
+- **Promo dan pelanggan:** kode potongan dan riwayat belanja tiap pelanggan.
 
 Login admin, stok per tangkai, dan data lintas perangkat **(perlu server)**.
 
 ## 7. Kepercayaan, keamanan, dan pengalaman pengguna
 
 - Dirancang dari layar HP lebih dulu, lalu tablet dan laptop.
+- Dua bahasa, Indonesia dan Inggris. Pilihan bahasa diingat di kunjungan berikutnya.
 - Tanpa pustaka tambahan. Foto dikirim sesuai ukuran layar dan dimuat saat hampir terlihat.
 - Nomor kartu tidak pernah diketik di situs ini. Itu tugas halaman payment gateway.
 - Data penerima hanya untuk pengantaran dan bisa dihapus dari halaman Bantuan.
@@ -133,7 +137,7 @@ Login admin, stok per tangkai, dan data lintas perangkat **(perlu server)**.
 Rani, mahasiswa USK, mencari buket untuk wisuda kakaknya lusa. Budgetnya Rp200.000.
 
 1. Malam itu ia membuka **Rancang buket**, memilih mawar dan baby's breath, nuansa pink, kertas bordeaux, lalu mengunggah foto dari Instagram.
-2. Halaman memperkirakan 8 tangkai ukuran sedang. Ia ragu, lalu menekan **Diskusikan dulu dengan florist**. Rancangan dan fotonya ikut terkirim.
+2. Halaman memperkirakan 8 tangkai ukuran sedang. Ia ragu, lalu menekan **Diskusikan dulu dengan florist**. WhatsApp terbuka dengan rancangan yang sudah terisi, dan ia melampirkan fotonya di sana.
 3. Florist membalas: mawar pink di foto sedang kosong, penggantinya mawar peach dengan harga sama. Rani setuju.
 4. Ia menambah lampu LED Rp15.000, menulis "Akhirnya giliranmu yang difoto", memilih slot 09.00 sampai 11.00, dan menyalakan mode kejutan.
 5. Totalnya Rp215.000 dan ongkir Darussalam Rp8.000. Dengan kode WISUDA10 ia membayar Rp201.500 lewat QRIS.
@@ -152,6 +156,7 @@ Rani, mahasiswa USK, mencari buket untuk wisuda kakaknya lusa. Budgetnya Rp200.0
 | Foto hasil | Setujui atau minta revisi | Unggah foto hasil rangkaian |
 | Pengiriman | Lacak, mode kejutan | Cetak label kurir dan kartu ucapan |
 | Promo | Pakai kode | Buat, aktifkan, dan matikan kode |
-| Chat | Jawaban otomatis, florist, WhatsApp | Satu inbox untuk semua chat website |
+| Chat | Satu ketukan ke WhatsApp, pesan sudah terisi | Semua chat masuk ke WhatsApp toko |
+| Bahasa | Indonesia dan Inggris | Indonesia dan Inggris |
 | Purna jual | Ubah jadwal, batal, komplain, ulasan | Kirim ulang atau refund |
 | Data | Riwayat, alamat, pengingat | Pelanggan, omzet, produk laku, CSV |

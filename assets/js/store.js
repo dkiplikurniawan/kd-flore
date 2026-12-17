@@ -1,6 +1,7 @@
 // Penyimpanan data. Versi ini memakai localStorage supaya situs bisa jalan di
 // GitHub Pages tanpa server. Saat backend siap, cukup ganti isi ambil() dan simpan().
 import { PRODUK, PROMO_AWAL, TOKO, SLOT, ONGKIR, UKURAN, TAMBAHAN, STATUS } from './data.js';
+import { t, lokal, bahasa } from './bahasa.js';
 
 const AWALAN = 'kdf.v1.';
 const cadangan = new Map(); // dipakai kalau localStorage diblokir browser
@@ -95,9 +96,15 @@ export const promo = () => ambil('promo', PROMO_AWAL);
 export function cekPromo(kode, sub, zona) {
   const v = promo().find((x) => x.kode === kode.trim().toUpperCase() && x.aktif);
   if (!v) return { galat: 'Kode ini tidak ada atau sudah berakhir.' };
-  if (sub < v.min) return { galat: `Kode ini berlaku mulai belanja ${rupiah(v.min)}.` };
+  if (sub < v.min) return { galat: t('Kode ini berlaku mulai belanja {x}.', { x: rupiah(v.min) }) };
   if (v.jenis === 'ongkir' && zona !== 'syiah-kuala') return { galat: 'Kode ini khusus pengiriman ke Syiah Kuala (Darussalam).' };
   return { promo: v };
+}
+export function teksPromo(v) {
+  const x = v.jenis === 'persen' ? `${v.nilai}%` : rupiah(v.nilai);
+  const min = rupiah(v.min);
+  if (v.jenis === 'ongkir') return t('Gratis ongkir Darussalam, mulai belanja {min}', { min });
+  return t('Potongan {x} untuk belanja mulai {min}', { x, min });
 }
 export function nilaiPromo(v, sub, ongkir) {
   if (!v) return 0;
@@ -131,7 +138,7 @@ export function slotTersedia(tgl, minHari = 0) {
       if (kini.jam >= TOKO.batasHariIni) { sisa = 0; alasan = 'Tutup'; }
       else if (mulai < kini.jam + 2) { sisa = 0; alasan = 'Lewat'; }
     }
-    return { i, nama, sisa, alasan };
+    return { i, nama: jam(nama), sisa, alasan };
   });
 }
 
@@ -158,8 +165,10 @@ export function geserStok(o, arah) {
 export const urutanStatus = (s) => STATUS.findIndex((x) => x.id === s);
 
 /* ---------- Format ---------- */
-export const rupiah = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+export const rupiah = (n) => 'Rp' + Math.round(n).toLocaleString(lokal);
+export const jam = (s) => (bahasa === 'en' ? s.replaceAll('.', ':') : s);
+export const slotNama = (i) => jam(SLOT[i]);
 export const tglPanjang = (t) =>
-  new Date(`${t}T12:00:00Z`).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  new Date(`${t}T12:00:00Z`).toLocaleDateString(lokal, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 export const jamMenit = (ms) =>
-  new Date(ms).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
+  new Date(ms).toLocaleTimeString(lokal, { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });

@@ -1,6 +1,7 @@
 import { KATEGORI, MOMEN, JENIS, NUANSA } from './data.js';
 import { $, $$, kartuProduk, ikon, esc } from './ui.js';
 import * as S from './store.js';
+import { t } from './bahasa.js';
 
 const HARGA = [
   { id: 'a', nama: 'Di bawah Rp100.000', min: 0, maks: 99999 },
@@ -38,7 +39,7 @@ function saring(f) {
   if (f.q) {
     const kata = f.q.split(/\s+/);
     h = h.filter((p) => {
-      const teks = [p.nama, p.sub, ...p.jenis, ...p.nuansa, ...p.isi, ...p.momen.map((m) => MOMEN.find((x) => x.id === m).nama), KATEGORI.find((k) => k.id === p.kat).nama].join(' ').toLowerCase();
+      const teks = [p.nama, p.sub, ...p.jenis, ...p.nuansa, ...p.isi, ...p.momen.map((m) => MOMEN.find((x) => x.id === m).nama), KATEGORI.find((k) => k.id === p.kat).nama].flatMap((x) => [x, t(x)]).join(' ').toLowerCase();
       return kata.every((k) => teks.includes(k));
     });
   }
@@ -49,13 +50,13 @@ function tampil() {
   const f = baca();
   const hasil = saring(f);
   const aktif = [...(f.hariini ? [['hariini', '1', 'Bisa hari ini']] : []), ...GRUP.flatMap((g) => f[g.id].map((v) => [g.id, v, g.opsi.find((o) => o[0] === v)?.[1] ?? v]))];
-  $('#aktif').innerHTML = aktif.map(([g, v, n]) => `<button type="button" data-g="${g}" data-v="${esc(v)}" aria-label="Hapus saringan ${esc(n)}">${esc(n)}${ikon('tutup')}</button>`).join('') + (aktif.length > 1 ? '<button type="button" data-semua style="background:none;text-decoration:underline;text-underline-offset:4px">Hapus semua</button>' : '');
+  $('#aktif').innerHTML = aktif.map(([g, v, n]) => `<button type="button" data-g="${g}" data-v="${esc(v)}" aria-label="${esc(t('Hapus saringan {x}', { x: t(n) }))}">${esc(n)}${ikon('tutup')}</button>`).join('') + (aktif.length > 1 ? '<button type="button" data-semua style="background:none;text-decoration:underline;text-underline-offset:4px">Hapus semua</button>' : '');
   $('#aktif').hidden = !aktif.length;
-  $('#jumlah').textContent = hasil.length ? `${hasil.length} buket` : '';
+  $('#jumlah').textContent = hasil.length ? t('{n} buket', { n: hasil.length }) : '';
   $('#hasil').innerHTML = hasil.map((p, i) => kartuProduk(p, { cepat: i < 3 })).join('') || '';
   $('#hasil').classList.toggle('kisi', !!hasil.length);
   if (!hasil.length) $('#hasil').innerHTML = '<div class="kosong"><h2>Belum ada yang cocok</h2><p>Kurangi satu saringan, atau ceritakan maunya seperti apa. Florist bisa merangkai yang tidak ada di katalog.</p><a class="tbl" href="rancang.html">Rancang buket</a></div>';
-  $('#lembar-tutup').textContent = hasil.length ? `Tampilkan ${hasil.length} buket` : 'Belum ada yang cocok';
+  $('#lembar-tutup').textContent = hasil.length ? t('Tampilkan {n} buket', { n: hasil.length }) : 'Belum ada yang cocok';
 
   const m = f.momen.length === 1 && MOMEN.find((x) => x.id === f.momen[0]);
   $('#judul').textContent = m ? m.nama : 'Semua buket';
@@ -71,8 +72,8 @@ function tampil() {
 }
 form.addEventListener('change', tampil);
 form.addEventListener('submit', (e) => e.preventDefault());
-let t;
-$('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(tampil, 160); });
+let jeda;
+$('#q').addEventListener('input', () => { clearTimeout(jeda); jeda = setTimeout(tampil, 160); });
 $('#urut').addEventListener('change', tampil);
 $('#aktif').addEventListener('click', (e) => {
   const b = e.target.closest('button');

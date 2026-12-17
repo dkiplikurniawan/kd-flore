@@ -1,6 +1,7 @@
 import { ONGKIR, BAYAR, SLOT, FOTO } from './data.js';
 import { $, $$, urlFoto, rincianItem, kabar, esc } from './ui.js';
 import * as S from './store.js';
+import { t } from './bahasa.js';
 
 const wadah = $('#keranjang');
 const kini = S.wib().tgl;
@@ -35,22 +36,22 @@ function tampil() {
 
   wadah.innerHTML = `<form class="bayar" novalidate><div>
     <section class="blok">${items.map((x) => `<div class="baris"><img src="${x.foto?.startsWith('data:') ? x.foto : urlFoto(x.foto, { w: 184, ar: 92 / 112, fx: x.fx, fy: x.fy, z: x.z })}" alt="" width="92" height="112" loading="lazy">
-        <div><h3>${x.custom ? esc(x.nama) : `<a href="produk.html?id=${x.pid}" style="text-decoration:none">${esc(x.nama)}</a>`}</h3><p>${esc([x.detail, rincianItem(x)].filter(Boolean).join(', '))}</p>${x.kartu?.teks ? `<p>Kartu: ${esc(x.kartu.teks)}</p>` : ''}</div><strong>${S.rupiah(x.harga * x.qty)}</strong>
-        <div class="baris-kaki"><div class="jumlah"><button type="button" data-q="-1" data-uid="${x.uid}" aria-label="Kurangi ${esc(x.nama)}">−</button><output>${x.qty}</output><button type="button" data-q="1" data-uid="${x.uid}" aria-label="Tambah ${esc(x.nama)}">+</button></div><button class="taut" type="button" data-hapus="${x.uid}">Hapus</button></div></div>`).join('')}
+        <div><h3>${x.custom ? esc(x.nama) : `<a href="produk.html?id=${x.pid}" style="text-decoration:none">${esc(x.nama)}</a>`}</h3><p>${esc(rincianItem(x))}</p>${x.kartu?.teks ? `<p>${t('Kartu')}: <span translate="no">${esc(x.kartu.teks)}</span></p>` : ''}</div><strong>${S.rupiah(x.harga * x.qty)}</strong>
+        <div class="baris-kaki"><div class="jumlah"><button type="button" data-q="-1" data-uid="${x.uid}" aria-label="${esc(t('Kurangi {x}', { x: t(x.nama) }))}">−</button><output>${x.qty}</output><button type="button" data-q="1" data-uid="${x.uid}" aria-label="${esc(t('Tambah {x}', { x: t(x.nama) }))}">+</button></div><button class="taut" type="button" data-hapus="${x.uid}">Hapus</button></div></div>`).join('')}
       <label class="medan"><span>Catatan untuk florist</span><textarea name="catatan" maxlength="300" placeholder="Misalnya: tolong jangan pakai bunga yang terlalu wangi.">${esc(f.catatan || '')}</textarea></label></section>
 
     <section class="blok"><h2>Kapan dan di mana</h2>
       <div class="pilih">${[['antar', 'Antar ke alamat'], ['ambil', 'Ambil di toko, gratis']].map(([v, n]) => `<label><input type="radio" name="metode" value="${v}"${f.metode === v ? ' checked' : ''}><span class="k">${n}</span></label>`).join('')}</div>
       <label class="medan" style="max-width:280px"><span>Tanggal</span><input type="date" name="tgl" value="${f.tgl}" min="${min}" max="${S.tambahHari(kini, 60)}"></label>
-      ${minHari(items) ? `<p class="bantu">Ada bunga pre-order di keranjang, jadi paling cepat ${S.tglPanjang(min)}.</p>` : ''}
-      <div class="medan" id="slot"><span>Jam</span><div class="pilih">${slot.map((s) => `<label><input type="radio" name="slot" value="${s.i}"${f.slot === s.i ? ' checked' : ''}${s.sisa ? '' : ' disabled'}><span class="k">${s.nama} <small>${s.sisa ? `sisa ${s.sisa}` : s.alasan}</small></span></label>`).join('')}</div>${galat.slot ? `<span class="galat">${galat.slot}</span>` : ''}${slot.some((s) => s.sisa) ? '' : '<p class="bantu">Semua slot tanggal ini sudah tidak tersedia. Coba tanggal berikutnya.</p>'}</div></section>
+      ${minHari(items) ? `<p class="bantu">${t('Ada bunga pre-order di keranjang, jadi paling cepat {x}.', { x: S.tglPanjang(min) })}</p>` : ''}
+      <div class="medan" id="slot"><span>Jam</span><div class="pilih">${slot.map((s) => `<label><input type="radio" name="slot" value="${s.i}"${f.slot === s.i ? ' checked' : ''}${s.sisa ? '' : ' disabled'}><span class="k">${s.nama} <small>${s.sisa ? t('sisa {n}', { n: s.sisa }) : s.alasan}</small></span></label>`).join('')}</div>${galat.slot ? `<span class="galat">${galat.slot}</span>` : ''}${slot.some((s) => s.sisa) ? '' : '<p class="bantu">Semua slot tanggal ini sudah tidak tersedia. Coba tanggal berikutnya.</p>'}</div></section>
 
     <section class="blok"><h2>Pengirim</h2><div class="dua">${medan('nama', 'Namamu', { attr: 'autocomplete="name"' })}${medan('hp', 'Nomor WhatsApp', { attr: 'type="tel" inputmode="tel" autocomplete="tel" placeholder="08…"', bantu: 'Foto hasil rangkaian dikirim ke sini.' })}</div></section>
 
     ${f.metode === 'antar' ? `<section class="blok"><h2>Penerima</h2>
-      ${alamat.length ? `<label class="medan"><span>Pakai alamat tersimpan</span><select name="simpanan"><option value="">Isi alamat baru</option>${alamat.map((a, i) => `<option value="${i}">${esc(a.nama)}, ${esc(a.alamat)}</option>`).join('')}</select></label>` : ''}
+      ${alamat.length ? `<label class="medan"><span>Pakai alamat tersimpan</span><select name="simpanan"><option value="">Isi alamat baru</option>${alamat.map((a, i) => `<option value="${i}" translate="no">${esc(a.nama)}, ${esc(a.alamat)}</option>`).join('')}</select></label>` : ''}
       <div class="dua">${medan('pNama', 'Nama penerima')}${medan('pHp', 'Nomor penerima', { attr: 'type="tel" inputmode="tel" placeholder="08…"' })}</div>
-      <label class="medan"><span>Kecamatan</span><select name="zona">${ONGKIR.map((o) => `<option value="${o.id}"${o.id === f.zona ? ' selected' : ''}>${esc(o.nama)}, ${S.rupiah(o.biaya)}</option>`).join('')}</select></label>
+      <label class="medan"><span>Kecamatan</span><select name="zona">${ONGKIR.map((o) => `<option value="${o.id}"${o.id === f.zona ? ' selected' : ''}>${esc(t(o.nama))}, ${S.rupiah(o.biaya)}</option>`).join('')}</select></label>
       <label class="medan${galat.pAlamat ? ' salah' : ''}"><span>Alamat lengkap</span><textarea name="pAlamat" placeholder="Jalan, nomor rumah, patokan">${esc(f.pAlamat || '')}</textarea>${galat.pAlamat ? `<span class="galat">${galat.pAlamat}</span>` : ''}</label>
       <label class="saklar"><input type="checkbox" name="simpanAlamat"${f.simpanAlamat ? ' checked' : ''}><span>Simpan alamat ini di akun</span></label>
       <label class="saklar"><input type="checkbox" name="kejutan"${f.kejutan ? ' checked' : ''}><span><strong>Kirim sebagai kejutan</strong><br><span class="bantu">Harga tidak tercantum di nota, dan kurir tidak menyebut namamu.</span></span></label></section>` : ''}
@@ -60,7 +61,7 @@ function tampil() {
   <aside class="ringkas"><h2>Ringkasan</h2>
     <dl><div><dt>Subtotal</dt><dd>${S.rupiah(h.sub)}</dd></div><div><dt>${f.metode === 'ambil' ? 'Ambil di toko' : 'Ongkir'}</dt><dd>${h.ongkir ? S.rupiah(h.ongkir) : 'Gratis'}</dd></div>${h.potong ? `<div><dt>Promo ${esc(h.promo.kode)}</dt><dd>−${S.rupiah(h.potong)}</dd></div>` : ''}<div class="total"><dt>Total</dt><dd>${S.rupiah(h.total)}</dd></div></dl>
     <div class="kode"><input id="kode" value="${esc(f.promo)}" placeholder="Kode promo" aria-label="Kode promo"><button class="tbl terang kecil" type="button" id="pakai">Pakai</button></div>
-    <p role="status" class="${h.galatPromo ? 'galat' : 'bantu'}" style="margin-top:8px">${h.galatPromo || (h.promo ? esc(h.promo.teks) : pesanPromo || 'Coba WISUDA10 atau KDBARU')}</p>
+    <p role="status" class="${h.galatPromo ? 'galat' : 'bantu'}" style="margin-top:8px">${h.galatPromo || (h.promo ? esc(S.teksPromo(h.promo)) : pesanPromo || 'Coba WISUDA10 atau KDBARU')}</p>
     ${S.hitungOngkir(f.zona, items, f.metode) > (ONGKIR.find((o) => o.id === f.zona)?.biaya || 0) ? '<p class="bantu">Ongkir sudah termasuk mobil toko untuk rangkaian besar.</p>' : ''}
     <button class="tbl terang penuh">Buat pesanan</button>
     <p class="bantu">Mode demo: pesanan dicatat, tetapi tidak ada uang yang ditagih.</p></aside></form>`;
