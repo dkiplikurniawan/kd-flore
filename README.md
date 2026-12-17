@@ -40,7 +40,7 @@ Semua isi ada di [`assets/js/data.js`](assets/js/data.js).
 - **Terjemahan Inggris:** [`assets/js/en.js`](assets/js/en.js). Kalau teks Indonesia diubah, ubah juga kuncinya di sini.
 - **Produk dan harga:** daftar `PRODUK`.
 - **Ongkir, promo, jam buka, FAQ:** `ONGKIR`, `PROMO_AWAL`, `TOKO`, `FAQ`.
-- **Foto toko sendiri:** ganti ID di `FOTO`. Untuk foto lokal, sesuaikan `urlFoto()` di `assets/js/ui.js`.
+- **Foto toko sendiri:** simpan di `assets/foto` sebagai `nama-320.webp`, `nama-480.webp`, dan `nama-720.webp` dengan rasio 4:5, lalu tulis `'assets/foto/nama'` di `FOTO`. Foto hero ada di `hero-480.webp` dan `hero-720.webp`.
 - **Warna:** `--bordeaux: #5C1628` di awal `assets/css/app.css`.
 
 ## Batas versi demo
@@ -54,4 +54,4 @@ Sebelum dipakai berjualan: pasang database dan login (misalnya Supabase atau Fir
 
 ## Kredit
 
-Foto dari Unsplash, daftar fotografernya ada di halaman Bantuan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.
+Sepuluh foto di `assets/foto` hanya sementara dan milik florist lain. Ganti sebelum menerima pesanan. Foto lainnya dari Unsplash. Semua kredit ada di halaman Bantuan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.

@@ -21,7 +21,7 @@ $('#momen').addEventListener('pointerover', tampil);
 $('#momen').addEventListener('focusin', tampil);
 
 /* Terlaris */
-$('#laris').innerHTML = S.produkAktif().filter((p) => p.terlaris && p.aktif)
+$('#laris').innerHTML = S.produkAktif().filter((p) => p.terlaris && p.aktif).slice(0, 10)
   .map((p) => kartuProduk(p, { sizes: '(min-width:760px) 350px, 68vw' })).join('');
 
 /* Arti bunga */

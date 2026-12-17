@@ -18,7 +18,7 @@ if (!p) {
   wadah.innerHTML = `<div class="produk">
     <div class="galeri">
       ${foto(p.foto, { alt: `${t(p.nama)}, ${t(p.sub)}`, sizes: '(min-width:760px) 52vw, 100vw', lebar: [480, 720, 1080, 1440], fx: p.fx, fy: p.fy, z: p.z, cepat: true })}
-      ${foto(p.foto, { alt: t('{x} dari dekat', { x: t(p.nama) }), sizes: '(min-width:760px) 26vw, 100vw', ar: 1, z: 2.3 * (p.z || 1) ** 0.5, fx: p.fx, fy: p.fy })}
+      ${p.dekat ? foto(p.dekat, { alt: t('{x} dari dekat', { x: t(p.nama) }), sizes: '(min-width:760px) 26vw, 100vw', ar: 1 }) : foto(p.foto, { alt: t('{x} dari dekat', { x: t(p.nama) }), sizes: '(min-width:760px) 26vw, 100vw', ar: 1, z: 2.3 * (p.z || 1) ** 0.5, fx: p.fx, fy: p.fy })}
       ${p.detail.map((d) => foto(d, { alt: 'Detail bunga sejenis', sizes: '(min-width:760px) 26vw, 100vw', ar: 1 })).join('')}
     </div>
     <form class="produk-info" novalidate>
@@ -27,6 +27,7 @@ if (!p) {
       <p class="produk-harga" id="harga"></p>
       <p>${tanda(p)}${p.stok > 0 && p.stok < 6 ? ` <span class="redup">${t('Sisa bahan untuk {n} rangkaian', { n: p.stok })}</span>` : ''}</p>
       <p style="margin-top:18px;max-width:54ch">${esc(p.cerita)}</p>
+      <p class="bantu" style="margin-top:10px;max-width:54ch">Foto ilustrasi. Rangkaian kami bisa sedikit berbeda, dan foto aslinya kamu setujui dulu sebelum dikirim.</p>
 
       ${p.ukuran ? `<div class="kelompok"><span class="label">Ukuran</span><div class="banding" role="group" aria-label="Perbandingan ukuran">${UKURAN.map((u) => `<button type="button" data-ukuran="${u.id}" aria-pressed="${u.id === 'M'}"><i style="--t:${u.cm * 1.55}">${foto(p.foto, { lebar: [120, 240], sizes: '100px', fx: p.fx, fy: p.fy, z: p.z })}</i><span>${u.id}, ${u.cm} cm</span></button>`).join('')}</div><p class="bantu" id="ket-ukuran"></p></div>` : ''}
       ${pakaiKertas ? `<div class="kelompok"><span class="label">Warna kertas</span><div class="pilih">${radio('wrap', WRAPPING, pilihan.wrap)}</div></div>

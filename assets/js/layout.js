@@ -73,7 +73,7 @@
           <div><h2>Hubungi</h2><a href="#" data-chat>WhatsApp +62 823-6076-0559</a><a href="akun.html">Akun saya</a><a href="admin.html">Panel admin</a></div>
         </div>
         <p class="kaki-nama" aria-hidden="true">K&amp;D Floré</p>
-        <p class="kaki-catatan">Situs ini masih versi demo. Harga, stok, promo, dan ulasan adalah contoh, pembayaran belum diproses, dan data pesanan hanya tersimpan di browser ini. Foto dari <a href="https://unsplash.com" rel="noopener">Unsplash</a>, <a href="bantuan.html#foto">daftar fotografer</a>.</p>
+        <p class="kaki-catatan">Situs ini masih versi demo. Harga, stok, promo, dan ulasan adalah contoh, pembayaran belum diproses, dan data pesanan hanya tersimpan di browser ini. Semua foto adalah ilustrasi, <a href="bantuan.html#foto">lihat kreditnya</a>.</p>
       </div>
       <button class="chat-tombol" type="button" data-chat aria-label="Chat lewat WhatsApp">${ik('wa')}<span>WhatsApp</span></button>`;
     }

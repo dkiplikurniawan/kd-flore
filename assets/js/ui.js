@@ -10,14 +10,19 @@ export const ikon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}
 
 /* ---------- Foto ----------
    CDN Unsplash mengirim AVIF/WebP dan ukuran yang pas untuk tiap layar. */
+const lebarLokal = (id) => (id.endsWith('-dekat') ? [320, 480] : [320, 480, 720]);
 export function urlFoto(nama, { w = 800, ar = 0.8, fx = 0.5, fy = 0.5, z = 1, q = 68 } = {}) {
   const id = FOTO[nama] || nama;
   if (id.startsWith('data:')) return id;
+  if (id.startsWith('assets/')) return `${id}-${lebarLokal(id).find((x) => x >= w) || lebarLokal(id).at(-1)}.webp`;
   return `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=focalpoint&fp-x=${fx}&fp-y=${fy}&fp-z=${z}&w=${w}&h=${Math.round(w / ar)}&q=${q}`;
 }
 export function foto(nama, { alt = '', sizes = '100vw', ar = 0.8, lebar = [320, 480, 720, 1080], cepat = false, kelas = '', ...o } = {}) {
+  const lokal = (FOTO[nama] || nama).startsWith('assets/');
+  if (lokal) lebar = lebarLokal(FOTO[nama] || nama);
+  const gaya = lokal ? ` style="aspect-ratio:${ar};object-fit:cover;object-position:${(o.fx ?? 0.5) * 100}% ${(o.fy ?? 0.5) * 100}%"` : '';
   const set = lebar.map((w) => `${urlFoto(nama, { ...o, ar, w })} ${w}w`).join(', ');
-  return `<img class="${kelas}" src="${urlFoto(nama, { ...o, ar, w: lebar[1] })}" srcset="${set}" sizes="${sizes}" width="${lebar[1]}" height="${Math.round(lebar[1] / ar)}" alt="${esc(alt)}" ${cepat ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img class="${kelas}" src="${urlFoto(nama, { ...o, ar, w: lebar[1] })}" srcset="${set}" sizes="${sizes}" width="${lebar[1]}" height="${Math.round(lebar[1] / ar)}"${gaya} alt="${esc(alt)}" ${cepat ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 /* ---------- Kartu produk ---------- */
