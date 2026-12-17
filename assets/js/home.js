@@ -3,6 +3,8 @@ import { $, $$, foto, kartuProduk, ikon, esc } from './ui.js';
 import * as S from './store.js';
 import { t } from './bahasa.js';
 import './panggung.js';
+import './langkah.js';
+import { bungaArti } from './arti.js';
 
 /* Info pengiriman di hero mengikuti jam sekarang */
 const { tgl, jam } = S.wib();
@@ -25,19 +27,20 @@ $('#momen').addEventListener('focusin', tampil);
 $('#laris').innerHTML = S.produkAktif().filter((p) => p.terlaris && p.aktif).slice(0, 10)
   .map((p) => kartuProduk(p, { sizes: '(min-width:760px) 350px, 68vw' })).join('');
 
-/* Arti bunga */
+/* Arti bunga: bunga 3D mengikuti nama yang sedang aktif */
 $('#arti').innerHTML = ARTI.map((a, i) => `<button type="button" aria-pressed="${!i}" data-i="${i}">${esc(t(a.nama))}${i < ARTI.length - 1 ? ',' : ''}</button>`).join('');
-$('#arti-foto').innerHTML = ARTI.map((a, i) => foto(a.foto, { sizes: '(min-width:760px) 45vw, 340px', ar: 5 / 6, fx: a.fx, fy: a.fy, kelas: i ? '' : 'aktif', alt: i ? '' : 'Mawar' })).join('');
-const pilihArti = (i) => {
-  $$('#arti button').forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  $$('#arti-foto img').forEach((g, n) => g.classList.toggle('aktif', n === i));
-  $('#arti-teks').textContent = ARTI[i].arti;
-  const taut = $('#arti-tautan');
-  taut.textContent = t('Lihat buket {x}', { x: t(ARTI[i].nama).toLowerCase() });
-  taut.href = `katalog.html?jenis=${encodeURIComponent(ARTI[i].nama)}`;
-};
-pilihArti(0);
-$('#arti').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pilihArti(Number(b.dataset.i)); });
+bungaArti({
+  data: ARTI,
+  tombol: $('#arti'),
+  bingkai: $('#arti-foto'),
+  teks: $('#arti-teks'),
+  saatGanti: (a) => {
+    $('#arti-teks').textContent = a.arti;
+    const taut = $('#arti-tautan');
+    taut.textContent = t('Lihat buket {x}', { x: t(a.nama).toLowerCase() });
+    taut.href = `katalog.html?jenis=${encodeURIComponent(a.nama)}`;
+  },
+});
 
 /* Ulasan contoh. Ganti dengan ulasan pembeli asli saat toko berjalan. */
 const CONTOH = [

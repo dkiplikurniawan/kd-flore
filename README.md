@@ -42,6 +42,10 @@ Semua isi ada di [`assets/js/data.js`](assets/js/data.js).
 - **Ongkir, promo, jam buka, FAQ:** `ONGKIR`, `PROMO_AWAL`, `TOKO`, `FAQ`.
 - **Foto toko sendiri:** simpan di `assets/foto` sebagai `nama-320.webp`, `nama-480.webp`, dan `nama-720.webp` dengan rasio 4:5, lalu tulis `'assets/foto/nama'` di `FOTO`.
 - **Panggung di beranda:** buket, alas, dan kelopaknya ada di `assets/panggung`, geraknya di `assets/js/panggung.js`. Semuanya gambar 3D yang dibuat khusus untuk situs ini. Skrip Blender-nya ada di [`docs/sumber-3d`](docs/sumber-3d), jalankan dengan `pip install bpy` lalu `python r_buket.py 1350 1610 72 buket.png`.
+- **Bunga 3D di "Setiap bunga sudah punya kalimatnya":** modelnya di `assets/bunga` (satu berkas `.bin` per bunga, 70 sampai 450 KB, baru diunduh saat bagiannya hampir terlihat). Penampilnya `assets/js/bunga3d.js`, tanpa pustaka tambahan. Gambar `.webp` di folder yang sama dipakai kalau perangkatnya tidak mendukung atau terlalu lemah. Model dibuat dengan `python ekspor.py mawar` di `docs/sumber-3d`.
+- **Empat langkah:** teksnya di `index.html`, gambar buketnya di `assets/langkah`, geraknya di `assets/js/langkah.js`.
+- **Logo:** semua versi (SVG dan PNG) ada di `assets/logo`. Logo di kepala dan kaki halaman diatur di `assets/js/layout.js`, ikon tab di `assets/ikon.svg`.
+- **Huruf judul:** Bodoni Moda dengan potongan yang sama seperti di logo (`assets/fonts/bodoni-kd.woff2`).
 - **Warna:** `--bordeaux: #5C1628` di awal `assets/css/app.css`.
 
 ## Batas versi demo

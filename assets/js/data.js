@@ -196,12 +196,12 @@ export const PRODUK = [
 ];
 
 export const ARTI = [
-  { nama: 'Mawar', arti: 'Cinta dan hormat. Merah tua untuk yang sudah lama bersama, putih untuk awal atau perpisahan.', foto: 'mawarKebun', fy: 0.45, kunci: ['mawar', 'rose'] },
-  { nama: 'Tulip', arti: 'Perasaan yang diakui terus terang. Putih sering dipakai untuk meminta maaf.', foto: 'tulipDekat', fy: 0.35, kunci: ['tulip'] },
-  { nama: 'Lily', arti: 'Ketulusan dan penghormatan. Banyak dipilih untuk orang tua dan guru.', foto: 'lilyGelap', fy: 0.45, kunci: ['lily', 'lili'] },
-  { nama: 'Hydrangea', arti: 'Terima kasih yang besar, sekaligus permintaan untuk dimengerti.', foto: 'hydrangeaBiruDekat', fy: 0.4, kunci: ['hydrangea', 'hortensia'] },
-  { nama: 'Anyelir', arti: 'Kasih ibu dan kekaguman. Kelopaknya paling tahan lama.', foto: 'anyelirPeach', fx: 0.62, fy: 0.5, kunci: ['anyelir', 'carnation'] },
-  { nama: "Baby's breath", arti: 'Niat yang tulus dan hal kecil yang diingat selamanya.', foto: 'babyGelap', fy: 0.45, kunci: ['baby', 'breath', 'gypsophila'] },
+  { nama: 'Mawar', tiga: 'mawar', arti: 'Cinta dan hormat. Merah tua untuk yang sudah lama bersama, putih untuk awal atau perpisahan.', foto: 'mawarKebun', fy: 0.45, kunci: ['mawar', 'rose'] },
+  { nama: 'Tulip', tiga: 'tulip', arti: 'Perasaan yang diakui terus terang. Putih sering dipakai untuk meminta maaf.', foto: 'tulipDekat', fy: 0.35, kunci: ['tulip'] },
+  { nama: 'Lily', tiga: 'lily', arti: 'Ketulusan dan penghormatan. Banyak dipilih untuk orang tua dan guru.', foto: 'lilyGelap', fy: 0.45, kunci: ['lily', 'lili'] },
+  { nama: 'Hydrangea', tiga: 'hydrangea', arti: 'Terima kasih yang besar, sekaligus permintaan untuk dimengerti.', foto: 'hydrangeaBiruDekat', fy: 0.4, kunci: ['hydrangea', 'hortensia'] },
+  { nama: 'Anyelir', tiga: 'anyelir', arti: 'Kasih ibu dan kekaguman. Kelopaknya paling tahan lama.', foto: 'anyelirPeach', fx: 0.62, fy: 0.5, kunci: ['anyelir', 'carnation'] },
+  { nama: "Baby's breath", tiga: 'baby', arti: 'Niat yang tulus dan hal kecil yang diingat selamanya.', foto: 'babyGelap', fy: 0.45, kunci: ['baby', 'breath', 'gypsophila'] },
 ];
 
 // Contoh ongkir. Sembilan kecamatan Banda Aceh dan sekitar.

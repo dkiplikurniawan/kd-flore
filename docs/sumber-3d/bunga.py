@@ -70,7 +70,7 @@ def node(nt,t,**k):
     return n
 
 def mat_kelopak(name,dalam,tengah,tepi,sss=.22,rough=.52,trans=.22,sheen=.35,rad=(1,.22,.16)):
-    m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; nd=nt.nodes; lk=nt.links
+    m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; nd=nt.nodes; lk=nt.links; m['p']=[*dalam,*tengah,*tepi,rough,trans,sheen,sss]
     p=nd['Principled BSDF']; out=nd['Material Output']
     av=node(nt,'ShaderNodeAttribute',attribute_name='v'); as_=node(nt,'ShaderNodeAttribute',attribute_name='s'); au=node(nt,'ShaderNodeAttribute',attribute_name='u')
     r=node(nt,'ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.12; e[0].color=(*dalam,1); e[1].position=.955; e[1].color=(*tepi,1); x=e.new(.62); x.color=(*tengah,1); y=e.new(1.0); y.color=(*[c*.42 for c in tepi],1)
@@ -93,7 +93,7 @@ def mat_kelopak(name,dalam,tengah,tepi,sss=.22,rough=.52,trans=.22,sheen=.35,rad
     return m
 
 def mat_polos(name,col,rough=.5,**k):
-    m=bpy.data.materials.new(name); m.use_nodes=True; p=m.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value=(*col,1); p.inputs['Roughness'].default_value=rough
+    m=bpy.data.materials.new(name); m.use_nodes=True; p=m.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value=(*col,1); p.inputs['Roughness'].default_value=rough; m['p']=[*col,*col,*col,rough,0,0,0]
     for a,b in k.items(): p.inputs[a.replace('_',' ')].default_value=b
     return m
 

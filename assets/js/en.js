@@ -1,6 +1,16 @@
 // Terjemahan Inggris. Kiri: teks Indonesia persis seperti di situs. Kanan: versi Inggris.
 // Kunci berakhiran #1 dipakai saat jumlahnya satu. Teks tanpa terjemahan tampil dalam bahasa Indonesia.
 export default {
+  'Hari ini': 'Today',
+  Besok: 'Tomorrow',
+  'Buket ini': 'This one',
+  'Selamat wisuda, Kak!': 'Happy graduation!',
+  'Buketnya sudah jadi. Sudah pas?': 'Your bouquet is ready. Does it look right?',
+  'Disetujui': 'Approved',
+  'Kurir berangkat': 'Courier on the way',
+  'Geser untuk memutar': 'Drag to spin',
+  'Jeda putaran': 'Pause the spinning',
+  '{x} 3D yang berputar': 'Spinning 3D {x}',
   /* ---------- Kepala, kaki, umum ---------- */
   'Langsung ke isi': 'Skip to content',
   'K&D Floré, beranda': 'K&D Floré, home',
@@ -90,16 +100,12 @@ export default {
   'Semuanya bisa selesai dari HP dalam beberapa menit, tanpa harus bolak-balik chat.': 'You can finish everything on your phone in a few minutes, with no back-and-forth messages.',
   'Pilih buketnya': 'Pick the bouquet',
   'Ambil dari katalog, atau kirim foto referensi dan budget. Florist menyesuaikannya dengan bunga yang sedang ada.': 'Choose from the catalogue, or send a reference photo and a budget. The florist matches it to the flowers in stock.',
-  'Deretan buket kecil berbungkus kertas kraft': 'Rows of small bouquets wrapped in kraft paper',
   'Atur isinya': 'Make it yours',
   'Pilih ukuran, warna kertas, dan pita. Tambahkan cokelat atau boneka, lalu tulis pesan untuk kartunya.': 'Choose the size, paper colour and ribbon. Add chocolates or a teddy, then write the card.',
-  'Tangan florist menyusun peoni putih': 'A florist’s hands arranging white peonies',
   'Tentukan waktunya': 'Set the time',
   'Hari ini, tanggal tertentu, atau ambil sendiri di toko. Pengiriman dibagi per dua jam supaya buket tidak menunggu di jalan.': 'Today, a later date, or pick up at the shop. Deliveries run in two-hour slots so bouquets never wait on the road.',
-  'Buket mawar jingga siap diserahkan': 'An orange rose bouquet ready to hand over',
   'Setujui fotonya': 'Approve the photo',
   'Begitu selesai dirangkai, fotonya kami kirim. Belum pas? Minta revisi dulu, kurir baru berangkat setelah kamu setuju.': 'We send a photo as soon as it’s finished. Not quite right? Ask for a change. The courier leaves only after you say yes.',
-  'Rangkaian bunga liar di latar hitam': 'A wildflower arrangement on black',
   'Tangan florist menata mawar di atas meja kayu gelap': 'A florist’s hands laying out roses on a dark wooden table',
   'Kamu lihat dulu, baru buketnya berangkat': 'You see it before it leaves',
   'Setiap pesanan difoto sebelum diantar. Yang kamu setujui di layar, itu yang sampai di depan pintunya.': 'Every order is photographed before delivery. What you approve on screen is what arrives at their door.',
