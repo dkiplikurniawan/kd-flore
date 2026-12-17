@@ -1,0 +1,54 @@
+# K&D FLORÉ
+
+Website toko buket untuk Darussalam, Banda Aceh. Pembeli memilih atau merancang buket, mengatur jadwal kirim, lalu menyetujui foto hasil jadinya sebelum kurir berangkat. Florist mengerjakan semuanya dari panel admin.
+
+**Situs:** https://dkiplikurniawan.github.io/kd-flore/
+**Panel admin:** https://dkiplikurniawan.github.io/kd-flore/admin.html
+**Penjelasan konsep dan alur lengkap:** [docs/PANDUAN.md](docs/PANDUAN.md)
+
+## Halaman
+
+| Berkas | Isi |
+|---|---|
+| `index.html` | Beranda: momen, terlaris, cara pesan, arti bunga, contoh ulasan, tanya jawab |
+| `katalog.html` | Pencarian dan saringan momen, kategori, harga, warna, jenis, bisa hari ini |
+| `produk.html` | Galeri, perbandingan ukuran, kertas, pita, tambahan, kartu ucapan, perawatan |
+| `rancang.html` | Buket custom dengan foto referensi dan perkiraan isi dari budget |
+| `keranjang.html` | Jadwal, penerima, mode kejutan, promo, ongkir, pembayaran |
+| `lacak.html` | Status, persetujuan foto, revisi, ubah jadwal, batal, komplain, ulasan |
+| `akun.html` | Riwayat, favorit, alamat, pengingat tanggal penting ke kalender |
+| `bantuan.html` | Ongkir, kebijakan, perawatan, data pribadi, kredit foto |
+| `admin.html` | Antrean florist, cetak kartu dan label, stok, slot, promo, chat, pelanggan, laporan |
+
+## Menjalankan di komputer
+
+Tidak ada proses build dan tidak ada pustaka tambahan.
+
+```bash
+npx serve .
+```
+
+Buka alamat yang muncul. Membuka `index.html` langsung dari folder tidak bisa karena browser memblokir modul JavaScript dari `file://`.
+
+## Mengubah isi toko
+
+Semua isi ada di [`assets/js/data.js`](assets/js/data.js).
+
+- **Nomor WhatsApp:** isi `TOKO.whatsapp` dengan format `62xxxxxxxxxx`.
+- **Produk dan harga:** daftar `PRODUK`.
+- **Ongkir, promo, jam buka, FAQ:** `ONGKIR`, `PROMO_AWAL`, `TOKO`, `FAQ`.
+- **Foto toko sendiri:** ganti ID di `FOTO`. Untuk foto lokal, sesuaikan `urlFoto()` di `assets/js/ui.js`.
+- **Warna:** `--bordeaux: #5C1628` di awal `assets/css/app.css`.
+
+## Batas versi demo
+
+- Data disimpan di `localStorage`, jadi hanya terlihat di browser yang sama.
+- Pembayaran disimulasikan. Tidak ada uang yang ditagih.
+- Panel admin belum memakai login.
+- Harga, stok, promo, dan ulasan adalah contoh.
+
+Sebelum dipakai berjualan: pasang database dan login (misalnya Supabase atau Firebase) dengan mengganti `ambil()` dan `simpan()` di `assets/js/store.js`, sambungkan payment gateway seperti Midtrans atau Xendit lewat server, dan ganti foto ilustrasi dengan foto rangkaian sendiri.
+
+## Kredit
+
+Foto dari Unsplash, daftar fotografernya ada di halaman Bantuan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.

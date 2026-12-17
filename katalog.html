@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog buket, K&amp;D Floré</title>
+<meta name="description" content="Semua buket K&amp;D Floré: bunga segar, kering, artificial, boneka, snack, dan vas meja. Saring menurut momen, warna, harga, dan yang bisa dikirim hari ini.">
+<meta name="theme-color" content="#5C1628">
+<meta property="og:title" content="Katalog buket, K&amp;D Floré">
+<meta property="og:description" content="Semua buket K&amp;D Floré: bunga segar, kering, artificial, boneka, snack, dan vas meja. Saring menurut momen, warna, harga, dan yang bisa dikirim hari ini.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1673026448806-6d6c00bbba29?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;w=1200&amp;h=630&amp;q=68">
+<link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/layout.js"></script>
+<script type="module" src="assets/js/katalog.js"></script>
+</head>
+<body>
+<kd-kepala></kd-kepala>
+<main id="isi">
+<section class="pembuka"><div class="wadah"><h1 id="judul">Semua buket</h1><p id="judul-teks">Saring menurut momen, warna, dan budget. Tanda hijau berarti bisa sampai hari ini.</p></div></section>
+<div class="wadah katalog">
+  <form class="saring" id="saring" aria-label="Saring katalog"></form>
+  <div>
+    <div class="katalog-alat">
+      <label class="cari"><svg class="i" aria-hidden="true"><use href="#i-cari"/></svg><input id="q" type="search" placeholder="Cari mawar, wisuda, atau nama buket" aria-label="Cari buket"></label>
+      <button class="tbl garis kecil buka-saring" type="button" id="buka-saring"><svg class="i" aria-hidden="true"><use href="#i-saring"/></svg>Saring</button>
+      <label class="medan"><select id="urut" aria-label="Urutkan"><option value="">Terlaris dulu</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="nama">Nama A sampai Z</option></select></label>
+    </div>
+    <div class="aktif-saring" id="aktif"></div>
+    <div id="banner"></div>
+    <p class="redup" id="jumlah" role="status" style="margin-bottom:22px"></p>
+    <div class="kisi" id="hasil"></div>
+  </div>
+</div>
+<dialog class="lembar" id="lembar" aria-label="Saring katalog"><div id="lembar-isi"></div><div class="lembar-kaki"><button class="tbl penuh" type="button" id="lembar-tutup">Tampilkan buket</button></div></dialog>
+</main>
+<kd-kaki></kd-kaki>
+</body>
+</html>

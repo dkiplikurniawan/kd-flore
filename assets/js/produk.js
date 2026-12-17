@@ -1,0 +1,90 @@
+import { UKURAN, WRAPPING, PITA, TAMBAHAN, ARTI } from './data.js';
+import { $, $$, foto, kartuProduk, tanda, kabar, ikon, esc } from './ui.js';
+import * as S from './store.js';
+
+const p = S.cariProduk(new URLSearchParams(location.search).get('id'));
+const wadah = $('#produk');
+
+if (!p) {
+  wadah.innerHTML = '<div class="kosong"><h2>Buket ini tidak ada lagi</h2><p>Mungkin sudah diganti dengan rangkaian baru.</p><a class="tbl" href="katalog.html">Buka katalog</a></div>';
+} else {
+  document.title = `${p.nama}, K&D Floré`;
+  const pilihan = { ukuran: p.ukuran ? 'M' : '', wrap: WRAPPING[0].nama, pita: PITA[0].nama, tambahan: [], teks: '', dari: '', qty: 1 };
+  const pakaiKertas = p.ukuran && !['gunongan', 'seulawah', 'mawar-putih'].includes(p.id);
+  const arti = ARTI.find((a) => p.jenis.includes(a.nama));
+  const radio = (nama, opsi, awal) => opsi.map((o) => `<label><input type="radio" name="${nama}" value="${esc(o.nama)}"${o.nama === awal ? ' checked' : ''}><span class="k"><i style="background:${o.hex}"></i>${esc(o.nama)}</span></label>`).join('');
+
+  wadah.innerHTML = `<div class="produk">
+    <div class="galeri">
+      ${foto(p.foto, { alt: `${p.nama}, ${p.sub}`, sizes: '(min-width:760px) 52vw, 100vw', lebar: [480, 720, 1080, 1440], fx: p.fx, fy: p.fy, cepat: true })}
+      ${foto(p.foto, { alt: `${p.nama} dari dekat`, sizes: '(min-width:760px) 26vw, 100vw', ar: 1, z: 2.3, fx: p.fx, fy: p.fy })}
+      ${p.detail.map((d) => foto(d, { alt: 'Detail bunga sejenis', sizes: '(min-width:760px) 26vw, 100vw', ar: 1 })).join('')}
+    </div>
+    <form class="produk-info" novalidate>
+      <h1>${esc(p.nama)}</h1>
+      <p class="redup">${esc(p.sub)}</p>
+      <p class="produk-harga" id="harga"></p>
+      <p>${tanda(p)}${p.stok > 0 && p.stok < 6 ? ` <span class="redup">Sisa bahan untuk ${p.stok} rangkaian</span>` : ''}</p>
+      <p style="margin-top:18px;max-width:54ch">${esc(p.cerita)}</p>
+
+      ${p.ukuran ? `<div class="kelompok"><span class="label">Ukuran</span><div class="banding" role="group" aria-label="Perbandingan ukuran">${UKURAN.map((u) => `<button type="button" data-ukuran="${u.id}" aria-pressed="${u.id === 'M'}"><i style="--t:${u.cm * 1.55}">${foto(p.foto, { lebar: [120, 240], sizes: '100px', fx: p.fx, fy: p.fy })}</i><span>${u.id}, ${u.cm} cm</span></button>`).join('')}</div><p class="bantu" id="ket-ukuran"></p></div>` : ''}
+      ${pakaiKertas ? `<div class="kelompok"><span class="label">Warna kertas</span><div class="pilih">${radio('wrap', WRAPPING, pilihan.wrap)}</div></div>
+      <div class="kelompok"><span class="label">Pita</span><div class="pilih">${radio('pita', PITA, pilihan.pita)}</div></div>` : ''}
+      <div class="kelompok"><span class="label">Tambahan</span><div class="pilih">${TAMBAHAN.map((t) => `<label><input type="checkbox" name="tambahan" value="${t.id}"><span class="k">${esc(t.nama)} <small>+${S.rupiah(t.harga)}</small></span></label>`).join('')}</div></div>
+      <div class="kelompok">
+        <label class="medan"><span>Pesan di kartu, gratis</span><textarea name="teks" maxlength="180" placeholder="Selamat wisuda, akhirnya giliranmu yang difoto."></textarea></label>
+        <label class="medan"><span>Dari</span><input name="dari" maxlength="40" placeholder="Boleh dikosongkan"></label>
+        <div class="kartu-ucapan" id="kartu" aria-live="polite"></div>
+      </div>
+      <div class="beli">
+        <div class="jumlah"><button type="button" data-q="-1" aria-label="Kurangi">−</button><output id="qty">1</output><button type="button" data-q="1" aria-label="Tambah">+</button></div>
+        <button class="tbl" id="tambah"${p.stok < 1 ? ' disabled' : ''}></button>
+      </div>
+      <div class="kelompok" style="border-top:0"><span class="label">Isi rangkaian</span><ul class="butir">${p.isi.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="kelompok"><span class="label">Ketahanan</span><p>${esc(p.tahan)}. <a href="bantuan.html#rawat">Cara merawatnya</a></p></div>
+      ${arti ? `<div class="kelompok"><span class="label">Arti ${esc(arti.nama.toLowerCase())}</span><p>${esc(arti.arti)}</p></div>` : ''}
+      <div class="kelompok"><span class="label">Ulasan berfoto</span><p class="redup">Belum ada ulasan. Setelah pesanan selesai, pembeli bisa menulis ulasan dan melampirkan foto buket yang diterima.</p></div>
+      <button class="taut" type="button" data-chat="produk:${p.id}">Tanya florist soal buket ini</button>
+    </form>
+  </div>`;
+
+  const form = $('form', wadah);
+  const satuan = () => S.hargaUkuran(p, pilihan.ukuran) + S.hargaTambahan(pilihan.tambahan);
+  const perbarui = () => {
+    $('#harga').textContent = S.rupiah(satuan());
+    $('#qty').textContent = pilihan.qty;
+    $('#tambah').textContent = p.stok < 1 ? 'Stok habis' : `Masukkan keranjang, ${S.rupiah(satuan() * pilihan.qty)}`;
+    const u = UKURAN.find((x) => x.id === pilihan.ukuran);
+    if (u) $('#ket-ukuran').textContent = `${u.teks}, tinggi sekitar ${u.cm} cm.`;
+    $('#kartu').innerHTML = `${esc(pilihan.teks) || '<span class="redup">Pesanmu muncul di sini</span>'}${pilihan.dari ? `<small>dari ${esc(pilihan.dari)}</small>` : ''}`;
+  };
+  form.addEventListener('input', () => {
+    const d = new FormData(form);
+    pilihan.wrap = d.get('wrap') || pilihan.wrap;
+    pilihan.pita = d.get('pita') || pilihan.pita;
+    pilihan.tambahan = d.getAll('tambahan');
+    pilihan.teks = d.get('teks').trim();
+    pilihan.dari = d.get('dari').trim();
+    perbarui();
+  });
+  form.addEventListener('click', (e) => {
+    const u = e.target.closest('[data-ukuran]');
+    const q = e.target.closest('[data-q]');
+    if (u) { pilihan.ukuran = u.dataset.ukuran; $$('[data-ukuran]').forEach((b) => b.setAttribute('aria-pressed', b === u)); perbarui(); }
+    if (q) { pilihan.qty = Math.min(Math.max(1, pilihan.qty + Number(q.dataset.q)), Math.max(1, p.stok)); perbarui(); }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    S.tambahKeranjang({
+      pid: p.id, nama: p.nama, foto: p.foto, fx: p.fx, fy: p.fy, ukuran: pilihan.ukuran,
+      wrap: pakaiKertas ? pilihan.wrap : '', pita: pakaiKertas ? pilihan.pita : '',
+      tambahan: pilihan.tambahan, tambahanNama: pilihan.tambahan.map((id) => TAMBAHAN.find((t) => t.id === id).nama),
+      kartu: { teks: pilihan.teks, dari: pilihan.dari }, harga: satuan(), qty: pilihan.qty,
+    });
+    kabar(`${p.nama} masuk keranjang`, { ke: 'keranjang.html', teks: 'Lihat keranjang' });
+  });
+  perbarui();
+
+  const serupa = S.produkAktif().filter((x) => x.aktif && x.id !== p.id).map((x) => [x, x.momen.filter((m) => p.momen.includes(m)).length + (x.kat === p.kat ? 1 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  $('#serupa').innerHTML = `<div class="laris-kepala"><h2>Untuk momen yang sama</h2></div><div class="kisi">${serupa.map(([x]) => kartuProduk(x)).join('')}</div>`;
+}

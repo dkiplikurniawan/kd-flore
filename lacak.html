@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lacak pesanan, K&amp;D Floré</title>
+<meta name="description" content="Cek status buket, setujui foto hasil jadi, ubah jadwal, atau ajukan komplain.">
+<meta name="theme-color" content="#5C1628">
+<meta property="og:title" content="Lacak pesanan, K&amp;D Floré">
+<meta property="og:description" content="Cek status buket, setujui foto hasil jadi, ubah jadwal, atau ajukan komplain.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1673026448806-6d6c00bbba29?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;w=1200&amp;h=630&amp;q=68">
+<link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/layout.js"></script>
+<script type="module" src="assets/js/lacak.js"></script>
+</head>
+<body>
+<kd-kepala></kd-kepala>
+<main id="isi">
+<section class="pembuka"><div class="wadah"><h1>Lacak pesanan</h1><form class="cari-no" id="cari-no"><input name="no" placeholder="Nomor pesanan, misalnya KD-261217-A1B" aria-label="Nomor pesanan" autocomplete="off"><button class="tbl terang">Cek</button></form></div></section>
+<div class="wadah" id="lacak" style="min-height:60vh"></div>
+</main>
+<kd-kaki></kd-kaki>
+</body>
+</html>
