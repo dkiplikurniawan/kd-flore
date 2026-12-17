@@ -220,7 +220,8 @@ export class Bunga3D {
 
   // Perangkat yang kewalahan mendapat resolusi lebih rendah. Kalau masih berat, pemanggil diberi tahu.
   #pantau(ms) {
-    this.ukuran.push(Math.min(ms, 400));
+    if (ms > 600) { this.ukuran = []; return; } // jendela tertutup atau di latar, bukan perangkat lambat
+    this.ukuran.push(ms);
     const jumlah = this.ukuran.reduce((a, b) => a + b, 0);
     if (this.ukuran.length < 30 && jumlah < 1200) return;
     const tengah = [...this.ukuran].sort((a, b) => a - b)[this.ukuran.length >> 1];
