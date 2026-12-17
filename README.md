@@ -40,7 +40,8 @@ Semua isi ada di [`assets/js/data.js`](assets/js/data.js).
 - **Terjemahan Inggris:** [`assets/js/en.js`](assets/js/en.js). Kalau teks Indonesia diubah, ubah juga kuncinya di sini.
 - **Produk dan harga:** daftar `PRODUK`.
 - **Ongkir, promo, jam buka, FAQ:** `ONGKIR`, `PROMO_AWAL`, `TOKO`, `FAQ`.
-- **Foto toko sendiri:** simpan di `assets/foto` sebagai `nama-320.webp`, `nama-480.webp`, dan `nama-720.webp` dengan rasio 4:5, lalu tulis `'assets/foto/nama'` di `FOTO`. Foto hero ada di `hero-480.webp` dan `hero-720.webp`.
+- **Foto toko sendiri:** simpan di `assets/foto` sebagai `nama-320.webp`, `nama-480.webp`, dan `nama-720.webp` dengan rasio 4:5, lalu tulis `'assets/foto/nama'` di `FOTO`.
+- **Panggung di beranda:** buket, alas, dan kelopaknya ada di `assets/panggung`, geraknya di `assets/js/panggung.js`. Semuanya gambar 3D yang dibuat khusus untuk situs ini. Skrip Blender-nya ada di [`docs/sumber-3d`](docs/sumber-3d), jalankan dengan `pip install bpy` lalu `python r_buket.py 1350 1610 72 buket.png`.
 - **Warna:** `--bordeaux: #5C1628` di awal `assets/css/app.css`.
 
 ## Batas versi demo

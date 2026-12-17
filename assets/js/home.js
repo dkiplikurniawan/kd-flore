@@ -2,6 +2,7 @@ import { MOMEN, ARTI, FAQ } from './data.js';
 import { $, $$, foto, kartuProduk, ikon, esc } from './ui.js';
 import * as S from './store.js';
 import { t } from './bahasa.js';
+import './panggung.js';
 
 /* Info pengiriman di hero mengikuti jam sekarang */
 const { tgl, jam } = S.wib();
