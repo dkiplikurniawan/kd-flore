@@ -86,7 +86,7 @@ Cara ambil: dijemput Gojek/Grab, saya yang pesan kurirnya
 Waktu: Minggu, 20 Desember, jam 15.00
 Nama: Nisa
 
-https://dkiplikurniawan.github.io/kd-flore/produk.html?id=rose-burgundy
+https://kdflore.github.io/produk.html?id=rose-burgundy
 ```
 
 Untuk buket custom, baris harga berganti menjadi budget, bentuk, bunga, nuansa, dan catatan. Kalau ada tambahan, muncul baris "Perkiraan total".

@@ -2,7 +2,7 @@
 
 Website toko buket untuk Darussalam, Banda Aceh. Pembeli memilih buket atau menyebutkan budget untuk buket custom, memilih cara ambil, lalu pesanannya terkirim ke WhatsApp toko dalam bentuk pesan yang sudah tersusun. Tidak ada akun, keranjang, atau pembayaran di situs. Toko tidak mengantar sendiri: pembeli mengambil di toko atau memesan Gojek atau Grab untuk menjemputnya.
 
-**Situs:** https://dkiplikurniawan.github.io/kd-flore/
+**Situs:** https://kdflore.github.io/
 **Penjelasan konsep dan alur lengkap:** [docs/PANDUAN.md](docs/PANDUAN.md)
 
 ## Halaman
