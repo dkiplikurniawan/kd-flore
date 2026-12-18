@@ -1,26 +1,23 @@
 # K&D FLORÉ
 
-Website toko buket untuk Darussalam, Banda Aceh. Pembeli memilih atau merancang buket, mengatur jadwal kirim, lalu menyetujui foto hasil jadinya sebelum kurir berangkat. Florist mengerjakan semuanya dari panel admin.
+Website toko buket untuk Darussalam, Banda Aceh. Pembeli memilih buket atau menyebutkan budget untuk buket custom, memilih cara ambil, lalu pesanannya terkirim ke WhatsApp toko dalam bentuk pesan yang sudah tersusun. Tidak ada akun, keranjang, atau pembayaran di situs. Toko tidak mengantar sendiri: pembeli mengambil di toko atau memesan Gojek atau Grab untuk menjemputnya.
 
 **Situs:** https://dkiplikurniawan.github.io/kd-flore/
-**Panel admin:** https://dkiplikurniawan.github.io/kd-flore/admin.html
 **Penjelasan konsep dan alur lengkap:** [docs/PANDUAN.md](docs/PANDUAN.md)
 
 ## Halaman
 
 | Berkas | Isi |
 |---|---|
-| `index.html` | Beranda: momen, terlaris, cara pesan, arti bunga, contoh ulasan, tanya jawab |
+| `index.html` | Beranda: momen, terlaris, tiga langkah pesan, ambil atau dijemput, arti bunga, contoh ulasan, tanya jawab |
 | `katalog.html` | Pencarian dan saringan momen, kategori, harga, warna, jenis, bisa hari ini |
-| `produk.html` | Galeri, perbandingan ukuran, kertas, pita, tambahan, kartu ucapan, perawatan |
-| `rancang.html` | Buket custom dengan foto referensi dan perkiraan isi dari budget |
-| `keranjang.html` | Jadwal, penerima, mode kejutan, promo, ongkir, pembayaran |
-| `lacak.html` | Status, persetujuan foto, revisi, ubah jadwal, batal, komplain, ulasan |
-| `akun.html` | Riwayat, favorit, alamat, pengingat tanggal penting ke kalender |
-| `bantuan.html` | Ongkir, kebijakan, perawatan, data pribadi, kredit foto |
-| `admin.html` | Antrean florist, cetak kartu dan label, stok, slot, promo, pelanggan, laporan |
+| `produk.html` | Galeri, ukuran, kertas, tambahan, kartu ucapan, perawatan, tombol **Pesan sekarang** |
+| `rancang.html` | Buket custom: budget, bentuk, bunga, nuansa, catatan, tombol **Pesan sekarang** |
+| `bantuan.html` | Cara pesan, ambil di toko atau dijemput, kebijakan, perawatan, tanya jawab, kredit foto |
 
-Semua halaman tersedia dalam bahasa Indonesia dan Inggris lewat tombol **ID EN** di kanan atas. Untuk membagikan versi Inggris, tambahkan `?lang=en` di alamatnya.
+**Pesan sekarang** membuka satu lembar pesan berisi cara ambil (ambil sendiri atau dijemput Gojek/Grab), hari, jam, dan nama. Setelah tombol **Kirim pesanan lewat WhatsApp** ditekan, WhatsApp terbuka dengan rincian buket, harga, cara ambil, waktu, nama, dan tautan produk. Kodenya di `assets/js/pesan.js`.
+
+Semua halaman tersedia dalam bahasa Indonesia dan Inggris lewat tombol **ID EN** di kanan atas. Untuk membagikan versi Inggris, tambahkan `?lang=en` di alamatnya. Pembeli yang memesan dari versi Inggris juga mengirim pesan WhatsApp dalam bahasa Inggris.
 
 ## Menjalankan di komputer
 
@@ -36,27 +33,28 @@ Buka alamat yang muncul. Membuka `index.html` langsung dari folder tidak bisa ka
 
 Semua isi ada di [`assets/js/data.js`](assets/js/data.js).
 
-- **Nomor WhatsApp:** `TOKO.whatsapp`, format `62xxxxxxxxxx`. Semua tombol chat menuju nomor ini. Nomor yang tertulis di kaki halaman ada di `assets/js/layout.js`.
+- **Alamat dan peta:** `TOKO.alamat` tampil di lembar pesan dan halaman Cara pesan. Isi `TOKO.peta` dengan tautan Google Maps toko, lalu tombol **Buka peta** muncul sendiri.
+- **Nomor WhatsApp:** `TOKO.whatsapp`, format `62xxxxxxxxxx`. Semua pesanan dan tombol chat menuju nomor ini. Nomor yang tertulis di kaki halaman ada di `assets/js/layout.js`.
+- **Jam buka dan batas hari ini:** `TOKO.buka`, `TOKO.tutup`, `TOKO.batasHariIni` (jam terakhir pesanan untuk hari yang sama), `TOKO.siapDalam` (jam yang dibutuhkan untuk merangkai). Pilihan jam ambil di lembar pesan dihitung dari sini.
+- **Produk dan harga:** daftar `PRODUK`. `po` adalah jumlah hari pre-order, `hariIni: true` menandai buket yang bisa diambil hari ini, `besar: true` memunculkan saran memakai GoCar atau GrabCar.
+- **Tanya jawab:** `FAQ`.
 - **Terjemahan Inggris:** [`assets/js/en.js`](assets/js/en.js). Kalau teks Indonesia diubah, ubah juga kuncinya di sini.
-- **Produk dan harga:** daftar `PRODUK`.
-- **Ongkir, promo, jam buka, FAQ:** `ONGKIR`, `PROMO_AWAL`, `TOKO`, `FAQ`.
 - **Foto toko sendiri:** simpan di `assets/foto` sebagai `nama-320.webp`, `nama-480.webp`, dan `nama-720.webp` dengan rasio 4:5, lalu tulis `'assets/foto/nama'` di `FOTO`.
 - **Panggung di beranda:** buket, alas, dan kelopaknya ada di `assets/panggung`, geraknya di `assets/js/panggung.js`. Semuanya gambar 3D yang dibuat khusus untuk situs ini. Skrip Blender-nya ada di [`docs/sumber-3d`](docs/sumber-3d), jalankan dengan `pip install bpy` lalu `python r_buket.py 1350 1610 72 buket.png`.
 - **Bunga 3D di "Setiap bunga sudah punya kalimatnya":** modelnya di `assets/bunga` (satu berkas `.bin` per bunga, 70 sampai 450 KB, baru diunduh saat bagiannya hampir terlihat). Penampilnya `assets/js/bunga3d.js`, tanpa pustaka tambahan. Gambar `.webp` di folder yang sama dipakai kalau perangkatnya tidak mendukung atau terlalu lemah. Model dibuat dengan `python ekspor.py mawar` di `docs/sumber-3d`.
-- **Empat langkah:** teksnya di `index.html`, gambar buketnya di `assets/langkah`, geraknya di `assets/js/langkah.js`.
+- **Tiga langkah:** teksnya di `index.html`, gambar buketnya di `assets/langkah`, geraknya di `assets/js/langkah.js`.
 - **Logo:** semua versi (SVG dan PNG) ada di `assets/logo`. Logo di kepala dan kaki halaman diatur di `assets/js/layout.js`, ikon tab di `assets/ikon.svg`.
 - **Huruf judul:** Bodoni Moda dengan potongan yang sama seperti di logo (`assets/fonts/bodoni-kd.woff2`).
 - **Warna:** `--bordeaux: #5C1628` di awal `assets/css/app.css`.
 
-## Batas versi demo
+## Yang masih contoh
 
-- Data disimpan di `localStorage`, jadi hanya terlihat di browser yang sama.
-- Pembayaran disimulasikan. Tidak ada uang yang ditagih.
-- Panel admin belum memakai login.
-- Harga, stok, promo, dan ulasan adalah contoh.
+- Harga, stok, dan ulasan.
+- Alamat toko baru sampai "Darussalam, Banda Aceh", dan tautan peta belum diisi.
+- Situs tidak menyimpan pesanan. Semua pesanan ada di chat WhatsApp toko, jadi stok di situs perlu diperbarui manual di `data.js`.
 
-Sebelum dipakai berjualan: pasang database dan login (misalnya Supabase atau Firebase) dengan mengganti `ambil()` dan `simpan()` di `assets/js/store.js`, sambungkan payment gateway seperti Midtrans atau Xendit lewat server, dan ganti foto ilustrasi dengan foto rangkaian sendiri.
+Halaman keranjang, lacak pesanan, akun, dan panel admin dari versi sebelumnya sudah dihapus supaya alur pesannya sederhana. Kodenya masih ada di riwayat git kalau suatu saat dibutuhkan.
 
 ## Kredit
 
-Sepuluh foto di `assets/foto` hanya sementara dan milik florist lain. Ganti sebelum menerima pesanan. Foto lainnya dari Unsplash. Semua kredit ada di halaman Bantuan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.
+Sepuluh foto di `assets/foto` hanya sementara dan milik florist lain. Ganti sebelum menerima pesanan. Foto lainnya dari Unsplash. Semua kredit ada di halaman Cara pesan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.

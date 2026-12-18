@@ -1,27 +1,24 @@
-// Empat langkah: satu buket yang sama diikuti dari dipilih sampai disetujui.
+// Tiga langkah: satu buket yang sama diikuti dari dipilih sampai siap diambil.
 // Di layar lebar langkahnya berganti sendiri, di HP mengikuti gulir.
 const daftar = document.querySelector('#langkah');
 const meja = document.querySelector('#meja');
 const butir = [...daftar.querySelectorAll('.langkah')];
 const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lebar = matchMedia('(min-width: 901px)');
-const LAMA = [4200, 7200, 4600, 6400];
+const LAMA = [4600, 5400, 6600];
 
 let kini = 0;
 let otomatis = !diam;
 let terlihat = false;
 let jam = 0;
-let kertas = 0;
 let cap = 0;
 
 function adegan() {
-  clearInterval(kertas);
   clearTimeout(cap);
-  meja.dataset.kertas = 0;
   meja.classList.remove('setuju');
   if (!terlihat) return;
-  if (kini === 1 && !diam) kertas = setInterval(() => { meja.dataset.kertas = (Number(meja.dataset.kertas) + 1) % 3; }, 2100);
-  if (kini === 3) cap = setTimeout(() => meja.classList.add('setuju'), diam ? 0 : 2200);
+  // Balasan florist muncul setelah pesan terkirim.
+  if (kini === 2) cap = setTimeout(() => meja.classList.add('setuju'), diam ? 0 : 1900);
 }
 function pilih(n) {
   kini = n;
@@ -36,7 +33,7 @@ function atur() {
   clearTimeout(jam);
   const jalan = otomatis && terlihat && lebar.matches && !document.hidden;
   daftar.classList.toggle('otomatis', jalan);
-  if (jalan) jam = setTimeout(() => { pilih((kini + 1) % 4); atur(); }, LAMA[kini]);
+  if (jalan) jam = setTimeout(() => { pilih((kini + 1) % butir.length); atur(); }, LAMA[kini]);
 }
 
 daftar.addEventListener('click', (e) => {

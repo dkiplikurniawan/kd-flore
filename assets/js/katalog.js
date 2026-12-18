@@ -19,7 +19,7 @@ const GRUP = [
 
 const url = new URLSearchParams(location.search);
 const form = $('#saring');
-form.innerHTML = `<fieldset style="border:0;padding-top:0"><label class="saklar"><input type="checkbox" name="hariini" value="1"><span><strong>Bisa hari ini</strong><br><span class="bantu">${S.masihHariIni() ? 'Pesan sebelum jam 15.00 WIB' : 'Tutup jam 15.00, ini daftar untuk besok'}</span></span></label></fieldset>`
+form.innerHTML = `<fieldset style="border:0;padding-top:0"><label class="saklar"><input type="checkbox" name="hariini" value="1"><span><strong>Bisa hari ini</strong><br><span class="bantu">${S.masihHariIni() ? 'Pesan sebelum jam 15.00 WIB' : 'Lewat jam 15.00, ini daftar untuk besok'}</span></span></label></fieldset>`
   + GRUP.map((g) => `<fieldset><legend>${g.nama}</legend><div>${g.opsi.map(([v, n, hex]) => `<label class="cek"><input type="checkbox" name="${g.id}" value="${esc(v)}">${hex ? `<i style="background:${hex}"></i>` : ''}${esc(n)}</label>`).join('')}</div></fieldset>`).join('');
 
 // Isi awal dari alamat halaman, jadi hasil saringan bisa dibagikan.
@@ -33,7 +33,7 @@ function baca() {
   return { hariini: d.has('hariini'), q: $('#q').value.trim().toLowerCase(), urut: $('#urut').value, ...Object.fromEntries(GRUP.map((g) => [g.id, d.getAll(g.id)])) };
 }
 function saring(f) {
-  let h = S.produkAktif().filter((p) => p.aktif);
+  let h = S.produkAktif();
   if (f.hariini) h = h.filter((p) => p.hariIni && p.stok > 0);
   GRUP.forEach((g) => { if (f[g.id].length) h = h.filter((p) => f[g.id].some((v) => g.cocok(p, v))); });
   if (f.q) {
@@ -61,7 +61,7 @@ function tampil() {
   const m = f.momen.length === 1 && MOMEN.find((x) => x.id === f.momen[0]);
   $('#judul').textContent = m ? m.nama : 'Semua buket';
   if (m) $('#judul-teks').textContent = m.teks;
-  $('#banner').innerHTML = f.kat.includes('isi') ? '<div class="pita-info"><span>Buket uang dirangkai sesuai nominal dan warna pilihanmu.</span><a class="tbl garis kecil" href="rancang.html?bentuk=uang">Rancang buket uang</a></div>' : '';
+  $('#banner').innerHTML = f.kat.includes('isi') ? '<div class="info-uang"><span>Buket uang dirangkai sesuai nominal dan warna pilihanmu.</span><a class="tbl garis kecil" href="rancang.html?bentuk=uang">Pesan buket uang</a></div>' : '';
 
   const u = new URLSearchParams();
   if (f.hariini) u.set('hariini', '1');
@@ -90,5 +90,4 @@ $('#lembar-tutup').onclick = () => lembar.close();
 lembar.addEventListener('click', (e) => e.target === lembar && lembar.close());
 lembar.addEventListener('close', () => asal.prepend(form));
 
-S.pantau('produk', tampil);
 tampil();

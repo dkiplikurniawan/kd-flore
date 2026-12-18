@@ -6,11 +6,8 @@ import './panggung.js';
 import './langkah.js';
 import { bungaArti } from './arti.js';
 
-/* Info pengiriman di hero mengikuti jam sekarang */
-const { tgl, jam } = S.wib();
-$('#info-hari-ini').textContent = jam < 15
-  ? t('Masih bisa sampai hari ini, {n} slot tersisa', { n: S.slotTersedia(tgl).filter((s) => s.sisa).length })
-  : t('Pesan sekarang, paling cepat sampai besok');
+/* Info di hero mengikuti jam sekarang */
+$('#info-hari-ini').textContent = t(S.masihHariIni() ? 'Pesan sebelum 15.00, bisa diambil hari ini' : 'Pesan sekarang, bisa diambil besok');
 
 /* Momen */
 $('#momen-foto').innerHTML = MOMEN.map((m, i) => foto(m.foto, { sizes: '38vw', fy: m.fy, kelas: i ? '' : 'aktif', alt: '' })).join('');
@@ -24,7 +21,7 @@ $('#momen').addEventListener('pointerover', tampil);
 $('#momen').addEventListener('focusin', tampil);
 
 /* Terlaris */
-$('#laris').innerHTML = S.produkAktif().filter((p) => p.terlaris && p.aktif).slice(0, 10)
+$('#laris').innerHTML = S.produkAktif().filter((p) => p.terlaris).slice(0, 10)
   .map((p) => kartuProduk(p, { sizes: '(min-width:760px) 350px, 68vw' })).join('');
 
 /* Arti bunga: bunga 3D mengikuti nama yang sedang aktif */
@@ -44,9 +41,9 @@ bungaArti({
 
 /* Ulasan contoh. Ganti dengan ulasan pembeli asli saat toko berjalan. */
 const CONTOH = [
-  { foto: 'babyPink', fy: 0.4, teks: 'Buketnya sama persis dengan foto yang dikirim sebelum berangkat.', dari: 'Contoh ulasan, buket wisuda' },
-  { foto: 'campurTangan', fy: 0.4, teks: 'Cuma kirim foto referensi dan budget, sisanya dibantu florist.', dari: 'Contoh ulasan, buket custom' },
-  { foto: 'mawarPeluk', fy: 0.5, teks: 'Harganya tidak tercantum di nota, jadi kejutannya aman.', dari: 'Contoh ulasan, kirim sebagai kejutan' },
+  { foto: 'babyPink', fy: 0.4, teks: 'Pesannya cuma lewat WhatsApp, sorenya tinggal ambil.', dari: 'Contoh ulasan, buket wisuda' },
+  { foto: 'campurTangan', fy: 0.4, teks: 'Cuma kirim foto contoh dan budget, sisanya dibantu florist.', dari: 'Contoh ulasan, buket custom' },
+  { foto: 'mawarPeluk', fy: 0.5, teks: 'Saya pesan GrabExpress dari kantor, buketnya sampai rapi.', dari: 'Contoh ulasan, dijemput kurir online' },
 ];
 $('#ulasan').innerHTML = CONTOH.map((u) => `<figure>${foto(u.foto, { sizes: '(min-width:760px) 30vw, 76vw', fy: u.fy, alt: 'Foto ilustrasi buket' })}<blockquote>${esc(u.teks)}</blockquote><figcaption>${esc(u.dari)}</figcaption></figure>`).join('');
 

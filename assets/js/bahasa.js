@@ -1,6 +1,6 @@
 // Dua bahasa. Teks asli ditulis dalam bahasa Indonesia, terjemahannya ada di en.js.
 // Teks biasa diterjemahkan otomatis saat tampil. Teks yang berisi angka atau nama
-// memakai t('Masih {n} slot', { n }).
+// memakai t('{n} buket', { n }).
 export const bahasa = document.documentElement.lang === 'en' ? 'en' : 'id';
 const kamus = bahasa === 'en' ? (await import('./en.js')).default : null;
 export const lokal = kamus ? 'en-GB' : 'id-ID';

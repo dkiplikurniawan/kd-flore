@@ -1,162 +1,155 @@
 # Panduan website K&D FLORÉ
 
-Dokumen ini menjelaskan website dari sisi pembeli dan pengelola toko. Nama toko memakai K&D FLORÉ. Kota layanan, harga, ongkir, jam, dan kuota adalah **contoh** yang disesuaikan dengan toko buket lokal di Darussalam, Banda Aceh.
+Dokumen ini menjelaskan website dari sisi pembeli dan pengelola toko. Harga, stok, dan jam di sini adalah **contoh** yang disesuaikan dengan toko buket lokal di Darussalam, Banda Aceh.
 
-Tanda **(perlu server)** berarti fiturnya baru berupa simulasi di versi demo.
+## 1. Prinsip: pesan semudah mungkin
 
-## 1. Gambaran umum dan konsep penjualan
+Fokus toko adalah menjual, bukan mengurus pengiriman. Jadi situs ini hanya melakukan satu hal: membantu pembeli menyusun pesanan yang lengkap, lalu mengirimkannya ke WhatsApp toko.
 
-**Tujuan:** pembeli bisa memesan buket sampai selesai dari HP tanpa menunggu balasan chat.
+- **Tanpa akun, keranjang, dan pembayaran di situs.** Semua yang tidak perlu dipahami pembeli sudah dibuang.
+- **Toko tidak mengantar.** Kebanyakan pembeli mengambil sendiri atau memesan Gojek dan Grab. Situs tinggal menanyakan mana yang mereka pilih.
+- **Satu lembar, empat pertanyaan:** cara ambil, hari, jam, nama. Sisanya sudah terisi dari halaman produk atau buket custom.
+- **Pembayaran dan konfirmasi di WhatsApp.** Florist mengecek stok dulu, baru mengirim total dan cara bayar.
 
 **Nilai jual**
-- Pesan cepat: produk bertanda "Bisa hari ini" diantar di hari yang sama kalau dipesan sebelum jam 15.00.
-- Personal: ukuran, kertas, pita, tambahan, dan teks kartu diatur sendiri.
-- Transparan: foto buket jadi disetujui pembeli sebelum kurir berangkat.
+- Cepat: buket bertanda "Bisa hari ini" bisa diambil di hari yang sama kalau dipesan sebelum jam 15.00.
+- Personal: ukuran, kertas, tambahan, dan teks kartu diatur sendiri.
+- Transparan: florist mengirim foto buket jadi di WhatsApp sebelum diambil.
 
 **Pembeli menurut momen**
 
 | Momen | Kebutuhan utama | Contoh produk |
 |---|---|---|
 | Wisuda | Ringan dibawa, harga mahasiswa, sering rombongan | Satin Mini Rp35.000, Matahari Kampus Rp85.000 |
-| Pasangan dan anniversary | Kesan mewah, kejutan | Rose Burgundy Rp185.000, Gunongan Rp275.000 |
+| Pasangan dan anniversary | Kesan mewah | Rose Burgundy Rp185.000, Gunongan Rp275.000 |
 | Ulang tahun | Bisa digabung hadiah | Ulee Lheue, Beruang Merah |
 | Ucapan selamat | Terlihat dari jauh, ada nama pengirim | Standing Selamat Rp650.000 |
-| Duka cita | Cepat, tenang, tanpa harga di nota | Karangan Duka Rp550.000 |
-| Kantor dan acara | Rutin, perlu nota | Vas Mawar Pink Rp385.000 |
+| Duka cita | Cepat dan tenang | Karangan Duka Rp550.000 |
+| Kantor dan acara | Rutin | Vas Mawar Pink Rp385.000 |
 
 **Model penjualan**
-- Siap pesan di hari yang sama.
-- Pre-order 2 sampai 5 hari untuk tulip, peoni, dan standing flower.
-- Custom sesuai budget mulai Rp50.000, dengan foto referensi.
+- Siap diambil di hari yang sama.
+- Pre-order 2 sampai 5 hari untuk tulip, peoni, dan standing flower. Lembar pesan otomatis hanya menawarkan tanggal setelah masa pre-order.
+- Buket custom sesuai budget mulai Rp50.000. Foto contoh dikirim pembeli langsung di chat.
 
-**Katalog:** bunga segar, kering dan preserved, artificial, uang/snack/boneka, serta standing flower dan vas meja.
+## 2. Halaman
 
-**Menaikkan nilai belanja**
-- Ukuran M terpilih lebih dulu, dengan perbandingan tinggi S 30 cm, M 40 cm, L 55 cm, XL 75 cm.
-- Tambahan cokelat, boneka, balon, vas, dan lampu ada di halaman yang sama.
-- Arti bunga membantu pembeli yang bingung memilih.
-- Kode promo punya minimal belanja. Kode musiman (wisuda, Hari Ibu) dibuat dari panel admin.
-
-## 2. Fitur dan struktur halaman
-
-- **Beranda:** ajakan utama, momen, produk terlaris, empat langkah pesan, arti bunga, contoh ulasan berfoto, tanya jawab.
+- **Beranda:** ajakan utama, momen, produk terlaris, tiga langkah pesan, ambil atau dijemput, arti bunga, contoh ulasan, tanya jawab.
 - **Katalog:** kata kunci dan saringan momen, kategori, harga, warna, jenis bunga, serta bisa hari ini. Hasil saringan tersimpan di alamat halaman sehingga bisa dibagikan.
-- **Detail produk:** galeri, perbandingan ukuran, isi rangkaian, kustomisasi, pratinjau kartu, ketahanan, cara merawat, ulasan.
-- **Keranjang dan checkout:** catatan florist, promo, ongkir otomatis per kecamatan, slot jam, dan "Kirim sebagai kejutan" yang menyembunyikan harga dan nama pengirim.
-- **Akun:** riwayat, pelacakan, favorit, alamat penerima, dan pengingat tanggal penting yang bisa dipasang di kalender HP.
+- **Detail produk:** galeri, ukuran, kertas, tambahan, pratinjau kartu, ketahanan, cara merawat, tombol **Pesan sekarang** dengan harga yang berubah langsung.
+- **Buket custom:** budget dengan perkiraan isi, bentuk (genggam, kotak, vas, uang), bunga dan nuansa yang boleh dilewati, catatan, kartu, tambahan.
+- **Cara pesan:** langkah memesan, ambil di toko atau dijemput, kebijakan, merawat bunga, tanya jawab, kredit foto.
 
-## 3. Alur order dari awal sampai selesai
+## 3. Alur pesan
 
 ```text
-PEMBELI                                             TOKO
+PEMBELI                                          TOKO (WhatsApp)
 
-Pilih dari katalog      atau   Rancang buket
-        |                           |
-        +-------------+-------------+
-                      |
-      Atur ukuran, kertas, pita, tambahan, kartu
-                      |
-      Pilih jadwal: hari ini / terjadwal / ambil sendiri
-                      |
-      Isi pengirim dan penerima, nyalakan kejutan
-                      |
-      Bayar: QRIS / virtual account / e-wallet / kartu
-                      |
-      Konfirmasi otomatis  ------------------>  1. Pesanan masuk
-                                                       |
-      (masih bisa ubah jadwal atau batal)       2. Dikonfirmasi
-                                                       |
-                                                3. Sedang dirangkai  <---+
-                                                       |                 |
-      Terima foto hasil jadi  <---------------  4. Foto hasil jadi       |
-                      |                                                  |
-             Sudah sesuai? -- belum, tulis revisi -----------------------+
-                      |
-                     ya  ------------------->   5. Dalam pengiriman
-                                                       |
-      Buket diterima  <-----------------------  6. Selesai
-                      |
-      Tulis ulasan, atau lapor dalam 3 jam kalau rusak
+Pilih dari katalog    atau    Buket custom
+        |                          |
+        +------------+-------------+
+                     |
+     Atur ukuran, kertas, tambahan, kartu
+                     |
+           Tekan "Pesan sekarang"
+                     |
+     Lembar pesan: cara ambil, hari, jam, nama
+                     |
+     "Kirim pesanan lewat WhatsApp"
+                     |
+     WhatsApp terbuka, pesan sudah tersusun
+                     |
+     Tekan kirim  ------------------------->  1. Cek stok dan jam
+                                                     |
+     Bayar  <---------------------------------  2. Kirim total dan cara bayar
+       |
+       +---------------------------------->  3. Rangkai buket
+                                                     |
+     Lihat foto  <----------------------------  4. Kirim foto, "sudah siap"
+                     |
+     Ambil di toko, atau pesan GoSend/GrabExpress dengan titik jemput toko
 ```
 
-1. Pilih produk, atau buka **Rancang buket** dan masukkan bunga, warna, budget, serta foto referensi.
-2. Atur pilihan. Harga berubah langsung di tombol.
-3. Pilih tanggal dan slot dua jam. Slot penuh atau terlewat tidak bisa dipilih.
-4. Isi data pengirim dan penerima. Alamat bisa disimpan.
-5. Bayar lewat payment gateway resmi, konfirmasi masuk otomatis **(perlu server)**.
-6. Ikuti status di halaman **Lacak pesanan**. Perubahan dari florist muncul tanpa memuat ulang halaman.
-7. Setujui foto atau minta revisi. Kurir baru berangkat setelah disetujui.
+Contoh pesan yang masuk ke WhatsApp toko:
 
-## 4. Chat, konsultasi, dan layanan pelanggan
+```text
+Halo K&D Floré, saya mau pesan:
 
-- **Kanal:** semua tombol chat langsung membuka WhatsApp toko, +62 823-6076-0559, dengan pesan yang sudah terisi.
-- **Isi pesan menyesuaikan halaman:** nama, harga, dan tautan buket dari halaman produk. Nomor pesanan dari halaman lacak. Seluruh pilihan dan budget dari halaman Rancang buket.
-- **Pertanyaan umum:** jam buka, area dan ongkir, waktu pengerjaan, dan kebijakan dijawab di halaman Bantuan. Arti bunga ada di beranda dan halaman produk.
-- **Florist:** menerima foto referensi, membahas warna dan budget, merevisi teks kartu, dan menawarkan pengganti saat bunga kosong.
-- **Jawaban otomatis:** bisa diatur di aplikasi WhatsApp Business lewat pesan sambutan, pesan di luar jam buka, dan balasan cepat.
+*Rose Burgundy*
+Ukuran L, kertas sage
+Jumlah: 2
+Tambahan: cokelat isi 8
+Tulisan kartu: "Selamat wisuda, Kak!"
+Harga: Rp870.000
 
-Tautan WhatsApp hanya bisa membawa teks. Foto referensi dilampirkan pembeli sendiri di dalam chat.
+Cara ambil: dijemput Gojek/Grab, saya yang pesan kurirnya
+Waktu: Minggu, 20 Desember, jam 15.00
+Nama: Nisa
 
-## 5. Pengiriman dan kebijakan
+https://dkiplikurniawan.github.io/kd-flore/produk.html?id=rose-burgundy
+```
 
-**Metode**
-- Buket S sampai L: kurir instan, kotak penyangga, tangkai dibungkus kapas basah.
-- XL, standing flower, karangan: mobil toko, tambahan Rp35.000.
-- Ambil di toko: gratis.
+Untuk buket custom, baris harga berganti menjadi budget, bentuk, bunga, nuansa, dan catatan. Kalau ada tambahan, muncul baris "Perkiraan total".
+
+**Pilihan jam di lembar pesan**
+- Jam ambil antara buka dan tutup toko (contoh: 10.00 sampai 20.00).
+- Untuk hari ini, jam paling awal adalah sekarang ditambah waktu merangkai, dan pilihan hari ini hilang setelah jam 15.00.
+- Tiga hari terdekat tampil sebagai tombol. "Tanggal lain" membuka kalender sampai 90 hari ke depan.
+
+## 4. Ambil di toko atau dijemput
+
+| Cara | Yang dilakukan pembeli |
+|---|---|
+| Ambil sendiri | Datang ke toko di jam yang dipilih dan sebutkan nama pemesan. |
+| Dijemput Gojek atau Grab | Tunggu kabar "sudah siap", lalu pesan GoSend atau GrabExpress dengan titik jemput toko. Tulis nama pemesan di catatan untuk kurir. Ongkir dibayar ke kurir. |
+
+Untuk buket XL, standing flower, dan karangan duka, lembar pesan menyarankan layanan mobil seperti GoCar atau GrabCar.
 
 **Kebijakan**
 
 | Situasi | Yang terjadi |
 |---|---|
 | Bunga kosong | Florist menawarkan pengganti setara. Tidak diganti tanpa persetujuan. |
-| Ubah jadwal atau batal | Gratis sebelum status "Sedang dirangkai". |
-| Rusak, layu, tidak sesuai | Lapor dengan foto paling lambat 3 jam setelah diterima. Pilih kirim ulang atau refund. |
-| Penerima tidak di tempat | Kurir menunggu 10 menit, lalu menitipkan atau mengantar di slot berikutnya. |
+| Ganti jam atau batal | Bisa lewat WhatsApp sebelum buket mulai dirangkai. Setelah bunga dipotong, jam ambil masih bisa digeser, tetapi pesanan tidak bisa dibatalkan. |
+| Rusak atau tidak sesuai | Kirim foto lewat WhatsApp paling lambat 3 jam setelah diterima. Kerusakan di perjalanan kurir online dilaporkan juga lewat aplikasi kurirnya. |
 
-## 6. Panel admin
+## 5. Mengelola pesanan di WhatsApp
 
-- **Ringkasan:** omzet, jumlah pesanan, rata-rata belanja, grafik 7 hari, produk paling laku, stok menipis, unduh CSV.
-- **Pesanan:** antrean diurutkan dari jam kirim paling awal, unggah foto hasil, cetak kartu ucapan, cetak label kurir, tangani komplain.
-- **Produk dan stok:** harga, jumlah rangkaian yang bisa dibuat, tampil atau sembunyi. Stok berkurang setelah pesanan dibayar.
-- **Slot kirim:** kuota per dua jam untuk 7 hari ke depan.
-- **Promo dan pelanggan:** kode potongan dan riwayat belanja tiap pelanggan.
+Semua pesanan masuk sebagai chat biasa. Agar tetap rapi tanpa panel admin, gunakan fitur WhatsApp Business:
 
-Login admin, stok per tangkai, dan data lintas perangkat **(perlu server)**.
+- **Label** untuk status, misalnya Baru, Menunggu bayar, Dirangkai, Siap diambil, Selesai.
+- **Balasan cepat** untuk pesan yang sering dikirim: konfirmasi stok, nomor rekening atau QRIS, "sudah siap, silakan dijemput", alamat dan tautan peta toko.
+- **Pesan sambutan** dan **pesan di luar jam buka** supaya pembeli tahu pesanannya sudah masuk.
+- **Katalog WhatsApp** boleh diisi dengan buket yang sama, tetapi tidak wajib karena tautan produk sudah ada di setiap pesan.
 
-## 7. Kepercayaan, keamanan, dan pengalaman pengguna
+Stok di situs tidak berkurang sendiri. Kalau satu buket habis, ubah `stok` produk itu menjadi 0 di `assets/js/data.js` supaya tombolnya berubah menjadi "Stok habis".
 
-- Dirancang dari layar HP lebih dulu, lalu tablet dan laptop.
-- Dua bahasa, Indonesia dan Inggris. Pilihan bahasa diingat di kunjungan berikutnya.
+## 6. Kepercayaan dan pengalaman pengguna
+
+- Dirancang dari layar HP lebih dulu, lalu tablet dan laptop. Di HP, lembar pesan muncul dari bawah layar.
+- Dua bahasa, Indonesia dan Inggris. Pembeli dari versi Inggris mengirim pesan WhatsApp dalam bahasa Inggris.
 - Tanpa pustaka tambahan. Foto dikirim sesuai ukuran layar dan dimuat saat hampir terlihat.
-- Nomor kartu tidak pernah diketik di situs ini. Itu tugas halaman payment gateway.
-- Data penerima hanya untuk pengantaran dan bisa dihapus dari halaman Bantuan.
+- Situs tidak menyimpan data pembeli. Nama dan pesanan hanya ada di chat WhatsApp.
 - Contoh ulasan diberi label sampai ada ulasan asli.
 
 ## Contoh skenario
 
 Rani, mahasiswa USK, mencari buket untuk wisuda kakaknya lusa. Budgetnya Rp200.000.
 
-1. Malam itu ia membuka **Rancang buket**, memilih mawar dan baby's breath, nuansa pink, kertas bordeaux, lalu mengunggah foto dari Instagram.
-2. Halaman memperkirakan 8 tangkai ukuran sedang. Ia ragu, lalu menekan **Diskusikan dulu dengan florist**. WhatsApp terbuka dengan rancangan yang sudah terisi, dan ia melampirkan fotonya di sana.
-3. Florist membalas: mawar pink di foto sedang kosong, penggantinya mawar peach dengan harga sama. Rani setuju.
-4. Ia menambah lampu LED Rp15.000, menulis "Akhirnya giliranmu yang difoto", memilih slot 09.00 sampai 11.00, dan menyalakan mode kejutan.
-5. Totalnya Rp215.000 dan ongkir Darussalam Rp8.000. Dengan kode WISUDA10 ia membayar Rp201.500 lewat QRIS.
-6. Pagi harinya foto buket masuk. Pitanya terlalu pendek, jadi ia meminta revisi. Foto kedua ia setujui.
-7. Buket tiba di gedung wisuda. Kakaknya tidak melihat harga maupun nama pengirim di nota.
+1. Malam itu ia membuka **Buket custom**, menggeser budget ke Rp200.000, memilih buket genggam, mawar dan baby's breath, nuansa pink, lalu menulis "Akhirnya giliranmu yang difoto" di kartu.
+2. Ia menekan **Pesan sekarang**, memilih **Dijemput Gojek atau Grab**, hari Kamis jam 09.00, dan menulis namanya.
+3. WhatsApp terbuka dengan pesanan yang sudah tersusun. Ia menekan kirim, lalu melampirkan foto contoh dari Instagram di chat yang sama.
+4. Florist membalas: mawar pink di foto sedang kosong, penggantinya mawar peach dengan harga sama. Rani setuju dan membayar lewat QRIS.
+5. Kamis pagi foto buket masuk bersama pesan "sudah siap". Rani memesan GrabExpress dari tempat kosnya ke toko, lalu ke gedung wisuda.
 
-## Pelanggan dan admin
+## Pembeli dan toko
 
-| Area | Pelanggan | Admin |
+| Area | Pembeli | Toko |
 |---|---|---|
-| Katalog | Cari, saring, simpan favorit | Atur harga, stok, dan produk yang tampil |
-| Kustomisasi | Ukuran, kertas, pita, kartu, foto referensi | Baca rincian dan catatan di kartu antrean |
-| Jadwal | Pilih tanggal dan slot | Atur kuota slot harian |
-| Pembayaran | QRIS, virtual account, e-wallet, kartu | Lihat pesanan yang sudah dibayar |
-| Produksi | Pantau status langsung | Ubah status sesuai antrean jam kirim |
-| Foto hasil | Setujui atau minta revisi | Unggah foto hasil rangkaian |
-| Pengiriman | Lacak, mode kejutan | Cetak label kurir dan kartu ucapan |
-| Promo | Pakai kode | Buat, aktifkan, dan matikan kode |
-| Chat | Satu ketukan ke WhatsApp, pesan sudah terisi | Semua chat masuk ke WhatsApp toko |
+| Katalog | Cari dan saring buket | Atur harga, stok, dan produk di `data.js` |
+| Kustomisasi | Ukuran, kertas, kartu, tambahan, buket custom | Baca rincian di pesan WhatsApp |
+| Waktu | Pilih cara ambil, hari, dan jam | Konfirmasi atau tawarkan jam lain |
+| Pembayaran | Bayar setelah dikonfirmasi di WhatsApp | Kirim total dan cara bayar |
+| Hasil | Lihat foto sebelum diambil | Kirim foto buket jadi |
+| Pengambilan | Ambil sendiri atau pesan Gojek/Grab | Serahkan buket ke pembeli atau kurir |
 | Bahasa | Indonesia dan Inggris | Indonesia dan Inggris |
-| Purna jual | Ubah jadwal, batal, komplain, ulasan | Kirim ulang atau refund |
-| Data | Riwayat, alamat, pengingat | Pelanggan, omzet, produk laku, CSV |

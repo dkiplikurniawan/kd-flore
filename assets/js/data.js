@@ -1,17 +1,18 @@
-// Semua isi toko ada di file ini: identitas, foto, produk, ongkir, promo, FAQ.
+// Semua isi toko ada di file ini: identitas, foto, produk, dan tanya jawab.
 // Ubah di sini, seluruh halaman ikut berubah.
 
 export const TOKO = {
   nama: 'K&D FLORÉ',
   kota: 'Banda Aceh',
   alamat: 'Darussalam, Banda Aceh',
-  // Semua tombol chat membuka WhatsApp ke nomor ini. Format 62xxxxxxxxxx.
+  // Tautan Google Maps toko. Isi supaya tombol "Buka peta" muncul, misalnya 'https://maps.app.goo.gl/xxxx'.
+  peta: '',
+  // Semua pesanan dan tombol chat masuk ke WhatsApp nomor ini. Format 62xxxxxxxxxx.
   whatsapp: '6282360760559',
   buka: 9,
   tutup: 21,
-  batasHariIni: 15, // pesanan same-day ditutup jam 15.00 WIB
-  kuotaPerSlot: 6,
-  biayaMobil: 35000, // rangkaian besar diantar mobil toko
+  batasHariIni: 15, // pesanan untuk diambil hari ini ditutup jam 15.00 WIB
+  siapDalam: 2, // jam yang dibutuhkan untuk merangkai sebelum buket bisa diambil
 };
 
 export const FOTO = {
@@ -102,7 +103,7 @@ export const MOMEN = [
   { id: 'pasangan', nama: 'Pasangan & anniversary', teks: 'Mawar burgundy, atau satu kotak Gunongan.', foto: 'mawarPeluk', fy: 0.45 },
   { id: 'ulang-tahun', nama: 'Ulang tahun', teks: 'Bisa ditemani boneka, cokelat, dan balon.', foto: 'tamanBintang', fy: 0.5 },
   { id: 'selamat', nama: 'Ucapan selamat', teks: 'Toko baru, jabatan baru, rumah baru.', foto: 'standing', fy: 0.4 },
-  { id: 'duka', nama: 'Duka cita', teks: 'Rangkaian putih yang tenang, diantar tepat waktu.', foto: 'mawarPutihGelap', fy: 0.4 },
+  { id: 'duka', nama: 'Duka cita', teks: 'Rangkaian putih yang tenang, siap tepat waktu.', foto: 'mawarPutihGelap', fy: 0.4 },
   { id: 'kantor', nama: 'Kantor & acara', teks: 'Vas meja rutin, hadiah tamu, standing flower.', foto: 'mawarPinkVas', fy: 0.35 },
 ];
 
@@ -135,13 +136,6 @@ export const WRAPPING = [
   { nama: 'Kraft', hex: '#B98E63' },
   { nama: 'Sage', hex: '#9CA68C' },
   { nama: 'Hitam', hex: '#1F1A1C' },
-];
-
-export const PITA = [
-  { nama: 'Satin burgundy', hex: '#7A1F35' },
-  { nama: 'Satin putih', hex: '#FFFFFF' },
-  { nama: 'Satin emas', hex: '#C9A15A' },
-  { nama: 'Tali rami', hex: '#A98B62' },
 ];
 
 export const TAMBAHAN = [
@@ -177,11 +171,11 @@ export const PRODUK = [
   p({ id: 'senja-syiah-kuala', nama: 'Senja Syiah Kuala', sub: 'Mawar jingga dan anyelir putih', kat: 'segar', jenis: ['Mawar', 'Anyelir'], nuansa: ['jingga', 'putih'], momen: ['selamat', 'ulang-tahun', 'wisuda'], harga: 195000, stok: 8, foto: 'mawarJingga', fy: 0.5, detail: ['anyelirPeach'], isi: ['6 mawar jingga', '5 anyelir putih', 'Daun hijau tua'], tahan: '6 sampai 9 hari', cerita: 'Hangat tanpa terasa romantis, jadi aman untuk atasan, dosen, atau sahabat.' }),
   p({ id: 'anyelir-peach', nama: 'Anyelir Peach', sub: 'Anyelir peach dan eucalyptus', kat: 'segar', jenis: ['Anyelir'], nuansa: ['jingga', 'krem'], momen: ['ulang-tahun', 'selamat'], harga: 155000, stok: 10, foto: 'anyelirPeach', fx: 0.62, fy: 0.5, detail: ['anyelirVas'], isi: ['10 anyelir peach', 'Daun eucalyptus', 'Kertas krem'], tahan: '10 sampai 14 hari', cerita: 'Paling awet di antara bunga segar. Cocok untuk ibu yang suka merawat vasnya sendiri.' }),
   p({ id: 'blang-padang', nama: 'Blang Padang', sub: "Baby's breath dalam bungkus hitam", kat: 'segar', jenis: ["Baby's breath"], nuansa: ['putih', 'gelap'], momen: ['wisuda', 'pasangan'], harga: 150000, stok: 9, foto: 'babyHitam', fy: 0.42, detail: ['babyGelap'], isi: ["1 ikat besar baby's breath putih", 'Wrapping hitam doff', 'Pita organza'], tahan: '7 sampai 10 hari, lalu bisa dikeringkan', cerita: 'Putih di atas hitam. Tegas di foto, sederhana di tangan.' }),
-  p({ id: 'mawar-putih', nama: 'Mawar Putih', sub: 'Lima tangkai mawar putih, tanpa kertas', kat: 'segar', jenis: ['Mawar'], nuansa: ['putih'], momen: ['duka', 'selamat'], harga: 110000, stok: 13, foto: 'mawarPutih', fy: 0.45, detail: ['mawarPutihGelap'], isi: ['5 mawar putih', 'Ikatan pita satin putih'], tahan: '5 sampai 7 hari', cerita: 'Untuk kalimat yang sulit diucapkan. Bisa diantar ke rumah duka tanpa nota harga.' }),
+  p({ id: 'mawar-putih', nama: 'Mawar Putih', sub: 'Lima tangkai mawar putih, tanpa kertas', kat: 'segar', jenis: ['Mawar'], nuansa: ['putih'], momen: ['duka', 'selamat'], harga: 110000, stok: 13, foto: 'mawarPutih', fy: 0.45, detail: ['mawarPutihGelap'], isi: ['5 mawar putih', 'Ikatan pita satin putih'], tahan: '5 sampai 7 hari', cerita: 'Untuk kalimat yang sulit diucapkan. Sederhana dan tenang, pantas dibawa ke rumah duka.' }),
   p({ id: 'tulip-kraft', nama: 'Tulip Merah Kraft', sub: 'Tulip merah impor, pre-order 3 hari', kat: 'segar', jenis: ['Tulip'], nuansa: ['merah'], momen: ['pasangan', 'ulang-tahun'], harga: 320000, hariIni: false, po: 3, stok: 4, foto: 'tulipKraft', fy: 0.42, detail: ['tulipDekat'], isi: ['10 tulip merah', 'Kertas kraft tebal'], tahan: '4 sampai 6 hari', cerita: 'Tulip didatangkan dingin sesuai pesanan, jadi perlu tiga hari sebelum dirangkai.' }),
   p({ id: 'tulip-putih', nama: 'Tulip Putih', sub: 'Tulip putih impor, pre-order 3 hari', kat: 'segar', jenis: ['Tulip'], nuansa: ['putih'], momen: ['selamat', 'pasangan', 'duka'], harga: 350000, hariIni: false, po: 3, stok: 4, foto: 'tulipPutih', fy: 0.4, detail: ['tulipDekat'], isi: ['10 tulip putih', 'Kertas abu lembut'], tahan: '4 sampai 6 hari', cerita: 'Bersih dan tenang. Kuncupnya membuka pelan sampai hari ketiga.' }),
   p({ id: 'peoni-kraft', nama: 'Peoni Putih', sub: 'Peoni musiman, pre-order 5 hari', kat: 'segar', jenis: ['Peoni'], nuansa: ['putih', 'krem'], momen: ['pasangan', 'selamat'], harga: 380000, hariIni: false, po: 5, stok: 3, foto: 'peoniKraft', fy: 0.42, detail: ['peoniGelap'], isi: ['6 peoni putih', 'Kertas kraft'], tahan: '4 sampai 5 hari', cerita: 'Hanya ada di musimnya. Di luar musim, florist akan menawarkan pengganti dan menunggu persetujuanmu.' }),
-  p({ id: 'kering-krem', nama: 'Kering Krem', sub: 'Buket kering kecil, kertas pink pudar', kat: 'kering', jenis: ['Campuran'], nuansa: ['krem', 'pink'], momen: ['wisuda', 'ulang-tahun'], harga: 120000, stok: 20, foto: 'kering', fy: 0.45, detail: ['keringPutih'], isi: ['Mawar kering', 'Lagurus dan statice', 'Kertas doff'], tahan: '1 sampai 2 tahun bila dijauhkan dari lembap', cerita: 'Tidak perlu air. Aman dikirim sehari sebelum acara.' }),
+  p({ id: 'kering-krem', nama: 'Kering Krem', sub: 'Buket kering kecil, kertas pink pudar', kat: 'kering', jenis: ['Campuran'], nuansa: ['krem', 'pink'], momen: ['wisuda', 'ulang-tahun'], harga: 120000, stok: 20, foto: 'kering', fy: 0.45, detail: ['keringPutih'], isi: ['Mawar kering', 'Lagurus dan statice', 'Kertas doff'], tahan: '1 sampai 2 tahun bila dijauhkan dari lembap', cerita: 'Tidak perlu air. Aman diambil sehari sebelum acara.' }),
   p({ id: 'kering-sage', nama: 'Kering Sage', sub: 'Bunga kering hijau keabu-abuan', kat: 'kering', jenis: ['Campuran'], nuansa: ['putih', 'krem'], momen: ['pasangan', 'selamat'], harga: 135000, stok: 15, foto: 'keringPutih', fy: 0.4, detail: ['kering'], isi: ['Eucalyptus preserved', 'Bunga kering putih', 'Pita katun'], tahan: '1 sampai 2 tahun bila dijauhkan dari lembap', cerita: 'Dipajang di meja kerja, tetap sama bulan depan.' }),
   p({ id: 'amplop-kering', nama: 'Amplop Bunga', sub: 'Bunga kering dalam amplop surat', kat: 'kering', jenis: ['Campuran'], nuansa: ['biru', 'krem'], momen: ['ulang-tahun', 'pasangan'], harga: 65000, ukuran: false, stok: 22, foto: 'keringAmplop', fy: 0.5, detail: ['kering'], isi: ['Bunga kering biru dan putih', 'Amplop kraft', 'Kartu kosong untuk ditulis tangan'], tahan: '1 tahun bila disimpan kering', cerita: 'Surat yang isinya bunga. Muat di tas kecil.' }),
   p({ id: 'satin-mini', nama: 'Satin Mini Wisuda', sub: 'Satu mawar satin, siap bawa', kat: 'artifisial', jenis: ['Mawar'], nuansa: ['pink', 'ungu'], momen: ['wisuda'], harga: 35000, ukuran: false, terlaris: true, stok: 40, foto: 'mawarSatin', fy: 0.45, detail: ['artifisialDekat'], isi: ['1 mawar satin', 'Wrapping transparan', 'Pita'], tahan: 'Bertahun-tahun, cukup dibersihkan dari debu', cerita: 'Buket paling murah di toko. Banyak yang memesan sepuluh sekaligus untuk satu angkatan.' }),
@@ -189,8 +183,8 @@ export const PRODUK = [
   p({ id: 'beruang-merah', nama: 'Beruang Merah', sub: 'Boneka beruang dan mawar flanel merah', kat: 'isi', jenis: ['Mawar'], nuansa: ['merah', 'putih'], momen: ['ulang-tahun', 'pasangan', 'wisuda'], harga: 225000, stok: 6, foto: 'beruangMerah', fx: 0.5, fy: 0.5, detail: ['beruangPink'], isi: ['5 boneka beruang kecil', 'Mawar flanel merah', 'Wrapping hitam'], tahan: 'Bertahun-tahun', cerita: 'Bunganya boleh habis, bonekanya tinggal.' }),
   p({ id: 'beruang-pink', nama: 'Beruang Pink', sub: 'Boneka beruang dan mawar flanel pink', kat: 'isi', jenis: ['Mawar'], nuansa: ['pink', 'putih'], momen: ['ulang-tahun', 'wisuda'], harga: 215000, stok: 6, foto: 'beruangPink', fx: 0.45, fy: 0.5, detail: ['beruangMerah'], isi: ['5 boneka beruang kecil', 'Mawar flanel pink', 'Wrapping putih'], tahan: 'Bertahun-tahun', cerita: 'Versi manis dari Beruang Merah.' }),
   p({ id: 'buket-kaleng', nama: 'Buket Minuman', sub: "Minuman kaleng di antara baby's breath kering", kat: 'isi', jenis: ["Baby's breath"], nuansa: ['krem', 'pink'], momen: ['ulang-tahun', 'wisuda', 'selamat'], harga: 145000, stok: 8, foto: 'kaleng', fy: 0.5, detail: ['babyPink'], isi: ['5 minuman kaleng', "Baby's breath kering", 'Wrapping krem'], tahan: 'Ikuti tanggal di kaleng, bunganya awet setahun', cerita: 'Bisa diganti snack kesukaannya. Tulis di catatan florist.' }),
-  p({ id: 'standing-selamat', nama: 'Standing Selamat', sub: 'Rangkaian berdiri di rangka emas', kat: 'vas', jenis: ['Mawar', 'Campuran'], nuansa: ['pink', 'putih'], momen: ['selamat', 'kantor'], harga: 650000, hariIni: false, po: 2, ukuran: false, besar: true, stok: 3, foto: 'standing', fy: 0.38, detail: ['campur'], isi: ['Mawar dan lisianthus pink', 'Eucalyptus menjuntai', 'Rangka besi 150 cm, diambil kembali'], tahan: '3 sampai 4 hari di dalam ruangan', cerita: 'Dipasang oleh tim kami di lokasi. Papan nama pengirim sudah termasuk.' }),
-  p({ id: 'karangan-duka', nama: 'Karangan Duka', sub: 'Karangan bundar hijau putih', kat: 'vas', jenis: ['Mawar', 'Campuran'], nuansa: ['putih'], momen: ['duka'], harga: 550000, ukuran: false, besar: true, stok: 4, foto: 'duka', fx: 0.5, fy: 0.5, detail: ['mawarPutihGelap'], isi: ['Anthurium hijau', 'Mawar putih', 'Pita nama pengirim'], tahan: '3 sampai 4 hari', cerita: 'Dikerjakan lebih dulu dari antrean lain. Teks pita kami kirimkan untuk dicek sebelum berangkat.' }),
+  p({ id: 'standing-selamat', nama: 'Standing Selamat', sub: 'Rangkaian berdiri di rangka emas', kat: 'vas', jenis: ['Mawar', 'Campuran'], nuansa: ['pink', 'putih'], momen: ['selamat', 'kantor'], harga: 650000, hariIni: false, po: 2, ukuran: false, besar: true, stok: 3, foto: 'standing', fy: 0.38, detail: ['campur'], isi: ['Mawar dan lisianthus pink', 'Eucalyptus menjuntai', 'Rangka besi setinggi 150 cm'], tahan: '3 sampai 4 hari di dalam ruangan', cerita: 'Papan nama pengirim sudah termasuk. Tingginya sekitar 150 cm, jadi jemput dengan layanan mobil seperti GoCar atau GrabCar.' }),
+  p({ id: 'karangan-duka', nama: 'Karangan Duka', sub: 'Karangan bundar hijau putih', kat: 'vas', jenis: ['Mawar', 'Campuran'], nuansa: ['putih'], momen: ['duka'], harga: 550000, ukuran: false, besar: true, stok: 4, foto: 'duka', fx: 0.5, fy: 0.5, detail: ['mawarPutihGelap'], isi: ['Anthurium hijau', 'Mawar putih', 'Pita nama pengirim'], tahan: '3 sampai 4 hari', cerita: 'Dikerjakan lebih dulu dari antrean lain. Teks pitanya kami kirim di WhatsApp untuk dicek sebelum dirangkai.' }),
   p({ id: 'vas-mawar-pink', nama: 'Vas Mawar Pink', sub: 'Dua lusin mawar dalam vas kaca', kat: 'vas', jenis: ['Mawar'], nuansa: ['pink'], momen: ['kantor', 'pasangan', 'selamat'], harga: 385000, ukuran: false, stok: 5, foto: 'mawarPinkVas', fy: 0.4, detail: ['mawarPink'], isi: ['24 mawar pink', 'Vas kaca bening'], tahan: '6 sampai 8 hari', cerita: 'Tinggal diletakkan. Untuk kantor, bisa diganti rutin tiap Senin.' }),
   p({ id: 'lily-meja', nama: 'Lily Meja', sub: 'Lily stargazer dan larkspur untuk meja', kat: 'vas', jenis: ['Lily', 'Campuran'], nuansa: ['pink', 'putih'], momen: ['kantor', 'selamat'], harga: 290000, ukuran: false, stok: 4, foto: 'lilyVas', fy: 0.6, detail: ['lilyGelap'], isi: ['3 lily stargazer', 'Larkspur', 'Hydrangea putih', 'Vas keramik'], tahan: '7 sampai 10 hari', cerita: 'Wanginya mengisi ruangan. Beri tahu kami kalau penerima punya kucing, lily beracun untuk mereka.' }),
 ];
@@ -204,49 +198,11 @@ export const ARTI = [
   { nama: "Baby's breath", tiga: 'baby', arti: 'Niat yang tulus dan hal kecil yang diingat selamanya.', foto: 'babyGelap', fy: 0.45, kunci: ['baby', 'breath', 'gypsophila'] },
 ];
 
-// Contoh ongkir. Sembilan kecamatan Banda Aceh dan sekitar.
-export const ONGKIR = [
-  { id: 'syiah-kuala', nama: 'Syiah Kuala (Darussalam)', biaya: 8000 },
-  { id: 'ulee-kareng', nama: 'Ulee Kareng', biaya: 12000 },
-  { id: 'kuta-alam', nama: 'Kuta Alam', biaya: 15000 },
-  { id: 'baiturrahman', nama: 'Baiturrahman', biaya: 18000 },
-  { id: 'lueng-bata', nama: 'Lueng Bata', biaya: 18000 },
-  { id: 'kuta-raja', nama: 'Kuta Raja', biaya: 20000 },
-  { id: 'banda-raya', nama: 'Banda Raya', biaya: 22000 },
-  { id: 'jaya-baru', nama: 'Jaya Baru', biaya: 22000 },
-  { id: 'meuraxa', nama: 'Meuraxa', biaya: 25000 },
-  { id: 'aceh-besar', nama: 'Aceh Besar terdekat (maks. 15 km)', biaya: 35000 },
-];
-
-export const SLOT = ['09.00–11.00', '11.00–13.00', '13.00–15.00', '15.00–17.00', '17.00–19.00', '19.00–21.00'];
-
-export const PROMO_AWAL = [
-  { kode: 'WISUDA10', jenis: 'persen', nilai: 10, min: 100000, aktif: true },
-  { kode: 'KDBARU', jenis: 'rupiah', nilai: 15000, min: 120000, aktif: true },
-  { kode: 'ANTARDEKAT', jenis: 'ongkir', nilai: 8000, min: 150000, aktif: true },
-];
-
-export const BAYAR = [
-  { id: 'qris', nama: 'QRIS', teks: 'Semua bank dan e-wallet' },
-  { id: 'va', nama: 'Virtual account', teks: 'BSI, BCA, Mandiri, BRI, BNI' },
-  { id: 'ewallet', nama: 'E-wallet', teks: 'GoPay, OVO, DANA, ShopeePay' },
-  { id: 'kartu', nama: 'Kartu kredit atau paylater', teks: 'Visa, Mastercard, Kredivo' },
-];
-
-export const STATUS = [
-  { id: 'masuk', nama: 'Pesanan masuk', teks: 'Pembayaran diterima, pesanan masuk antrean.' },
-  { id: 'konfirmasi', nama: 'Dikonfirmasi', teks: 'Florist sudah mengecek stok dan jadwal.' },
-  { id: 'dirangkai', nama: 'Sedang dirangkai', teks: 'Bungamu sedang dikerjakan.' },
-  { id: 'preview', nama: 'Foto hasil jadi', teks: 'Cek fotonya. Kurir berangkat setelah kamu setuju.' },
-  { id: 'dikirim', nama: 'Dalam pengiriman', teks: 'Buket sedang menuju penerima.' },
-  { id: 'selesai', nama: 'Selesai', teks: 'Buket sudah diterima.' },
-];
-
 export const FAQ = [
-  { t: 'Kalau pesan sekarang, bisa sampai hari ini?', j: 'Bisa untuk produk bertanda "Bisa hari ini" selama pesanan masuk sebelum jam 15.00 WIB dan slotnya masih ada. Tulip, peoni, dan standing flower perlu pre-order 2 sampai 5 hari.' },
-  { t: 'Bagaimana kalau bunganya sedang kosong?', j: 'Florist menghubungimu dulu dan menawarkan pengganti dengan warna dan nilai yang setara. Kami tidak mengganti bunga tanpa persetujuanmu. Kalau tidak cocok, dana kembali penuh.' },
-  { t: 'Penerima bisa tahu harganya?', j: 'Tidak, kalau kamu menyalakan "Kirim sebagai kejutan" saat checkout. Nota di dalam paket hanya berisi nama buket dan pesan kartu. Nomormu juga bisa dirahasiakan.' },
-  { t: 'Buket datang layu atau rusak, lalu bagaimana?', j: 'Kirim foto lewat halaman lacak pesanan paling lambat 3 jam setelah diterima. Pilihannya kirim ulang di hari yang sama atau dana kembali.' },
-  { t: 'Boleh ganti jadwal atau batal?', j: 'Boleh, gratis, selama statusnya belum "Sedang dirangkai". Setelah itu bunga sudah dipotong, jadi hanya jadwal antar yang bisa digeser.' },
-  { t: 'Bisa kirim foto referensi dari Instagram?', j: 'Bisa. Unggah fotonya di halaman Rancang buket atau kirim lewat WhatsApp, sebutkan budget, lalu florist membalas dengan versi yang bisa dibuat dari stok yang ada.' },
+  { t: 'Bisa diambil hari ini?', j: 'Bisa untuk buket bertanda "Bisa hari ini" selama pesanan masuk sebelum jam 15.00 WIB. Tulip, peoni, dan standing flower perlu pre-order 2 sampai 5 hari.' },
+  { t: 'Bayarnya bagaimana?', j: 'Tidak ada pembayaran di situs ini. Setelah pesananmu masuk di WhatsApp, florist mengecek stok lalu mengirim total dan cara bayarnya.' },
+  { t: 'Bisa dikirim ke alamat penerima?', j: 'Kami tidak mengantar sendiri. Begitu kami kabari buketnya siap, pesan GoSend atau GrabExpress dari toko kami ke alamat penerima. Ongkirnya dibayar langsung ke kurir.' },
+  { t: 'Bagaimana kalau bunganya sedang kosong?', j: 'Florist menghubungimu dulu dan menawarkan pengganti dengan warna dan nilai yang setara. Kami tidak mengganti bunga tanpa persetujuanmu.' },
+  { t: 'Boleh ganti jam ambil atau batal?', j: 'Boleh, kabari lewat WhatsApp sebelum buketnya mulai dirangkai. Setelah bunga dipotong, jam ambilnya masih bisa digeser, tetapi pesanan tidak bisa dibatalkan.' },
+  { t: 'Bisa pakai foto contoh dari Instagram?', j: 'Bisa. Buka Buket custom, tulis budget dan warnanya, lalu kirim fotonya di chat WhatsApp yang terbuka.' },
 ];
