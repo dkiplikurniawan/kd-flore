@@ -57,4 +57,4 @@ Halaman keranjang, lacak pesanan, akun, dan panel admin dari versi sebelumnya su
 
 ## Kredit
 
-Sepuluh foto di `assets/foto` hanya sementara dan milik florist lain. Ganti sebelum menerima pesanan. Foto lainnya dari Unsplash. Semua kredit ada di halaman Cara pesan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.
+Sepuluh foto di `assets/foto` hanya sementara dan milik florist lain. Ganti sebelum menerima pesanan. Foto lainnya dari Unsplash, disimpan di `assets/foto` dengan nama `u-*.webp` karena di beberapa jaringan Indonesia images.unsplash.com tidak bisa dibuka. Semua kredit ada di halaman Cara pesan. Huruf Bodoni Moda dan Hanken Grotesk berlisensi SIL OFL 1.1.
